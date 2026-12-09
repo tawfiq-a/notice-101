@@ -95,6 +95,17 @@ void main() {
       verify(() => remote.fetchNotices(unreadOnly: true)).called(1);
     });
 
+    test('does not wipe persisted read states on an empty response', () async {
+      when(
+        () => remote.fetchNotices(unreadOnly: any(named: 'unreadOnly')),
+      ).thenAnswer((_) async => <NoticeModel>[]);
+
+      final notices = await repository.getNotices();
+
+      expect(notices, isEmpty);
+      verifyNever(() => local.persistSnapshot(any()));
+    });
+
     test('throws a typed failure when the GET request fails', () async {
       when(
         () => remote.fetchNotices(unreadOnly: any(named: 'unreadOnly')),

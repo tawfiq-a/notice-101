@@ -44,66 +44,63 @@ class NoticeHeader extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: palette.primary,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm - 2),
-                        Text(
-                          context.tr('app.name').toUpperCase(),
-                          style: context.textStyles.labelSmall?.copyWith(
-                            color: palette.textTertiary,
-                            letterSpacing: 1.4,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.sm - 2),
-                    Text(
-                      context.tr('app.title'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textStyles.headlineMedium?.copyWith(
-                        color: palette.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      context.tr('app.subtitle'),
-                      style: context.textStyles.bodyMedium?.copyWith(
-                        color: palette.textSecondary,
-                        height: 1.45,
-                      ),
-                    ),
-                  ],
+              Container(
+                width: 6,
+                height: 6,
+                decoration: BoxDecoration(
+                  color: palette.primary,
+                  shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: AppSpacing.md),
-              const Padding(
-                padding: EdgeInsets.only(top: AppSpacing.lg),
-                child: LanguageSwitcher(),
+              const SizedBox(width: AppSpacing.sm - 2),
+              Flexible(
+                child: Text(
+                  context.tr('app.name').toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textStyles.labelSmall?.copyWith(
+                    color: palette.textTertiary,
+                    letterSpacing: 1.4,
+                  ),
+                ),
               ),
             ],
           ),
+          const SizedBox(height: AppSpacing.sm - 2),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  context.tr('app.title'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textStyles.headlineMedium?.copyWith(
+                    color: palette.textPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              const LanguageSwitcher(),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xs + 2),
+          Text(
+            context.tr('app.subtitle'),
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: palette.textSecondary,
+              height: 1.45,
+            ),
+          ),
           const SizedBox(height: AppSpacing.lg),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               count == null
                   ? Container(
                       width: 88,
-                      height: 26,
+                      height: 36,
                       decoration: BoxDecoration(
                         color: palette.surfaceMuted,
                         borderRadius: AppRadius.allPill,

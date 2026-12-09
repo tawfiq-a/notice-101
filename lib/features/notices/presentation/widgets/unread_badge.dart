@@ -13,7 +13,7 @@ class UnreadBadge extends StatelessWidget {
     this.dotColor,
     this.padding = const EdgeInsets.symmetric(
       horizontal: AppSpacing.sm + 2,
-      vertical: 5,
+      vertical: AppSpacing.sm + 2,
     ),
   });
 

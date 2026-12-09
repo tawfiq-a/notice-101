@@ -28,6 +28,7 @@ class NoticesScreen extends ConsumerWidget {
     return AppScaffold(
       safeAreaBottom: false,
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           NoticeHeader(
             unreadCount: hasData ? unreadCount : null,
@@ -46,7 +47,7 @@ class NoticesScreen extends ConsumerWidget {
               unreadCount: unreadCount,
             ),
           ),
-          const SizedBox(height: AppSpacing.sm + 2),
+          const SizedBox(height: AppSpacing.sm),
           Expanded(
             child: NoticeBoardContent(
               noticesAsync: noticesAsync,

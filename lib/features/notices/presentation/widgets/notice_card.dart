@@ -157,6 +157,7 @@ class _CardHeader extends StatelessWidget {
     final isUnread = notice.isUnread;
 
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         if (isUnread) ...[
           Semantics(
@@ -212,7 +213,10 @@ class _NewBadge extends StatelessWidget {
     final palette = context.palette;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs + 2,
+        vertical: AppSpacing.xs,
+      ),
       decoration: BoxDecoration(
         color: palette.primary,
         borderRadius: AppRadius.allSm,

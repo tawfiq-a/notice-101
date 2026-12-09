@@ -87,9 +87,10 @@ class _FilterChip extends StatelessWidget {
           child: AnimatedContainer(
             duration: AppConstants.chipSelectionDuration,
             curve: Curves.easeOutCubic,
+            constraints: const BoxConstraints(minHeight: 40),
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.md + 2,
-              vertical: 9,
+              vertical: AppSpacing.sm + 1,
             ),
             decoration: BoxDecoration(
               color: selected ? palette.primary : palette.surface,
@@ -99,6 +100,8 @@ class _FilterChip extends StatelessWidget {
               ),
             ),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(

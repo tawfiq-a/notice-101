@@ -2,14 +2,17 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:notice101/app/app_dependencies.dart';
 import 'package:notice101/app/app_providers.dart';
 import 'package:notice101/app/app_theme.dart';
 import 'package:notice101/core/errors/app_failure.dart';
 import 'package:notice101/core/localization/localization_service.dart';
+import 'package:notice101/core/network/debug_failure_flags.dart';
 import 'package:notice101/core/storage/local_storage_service.dart';
 import 'package:notice101/core/storage/storage_provider.dart';
 import 'package:notice101/core/widgets/app_error_view.dart';
@@ -22,6 +25,7 @@ import 'package:notice101/features/notices/presentation/widgets/notice_error_sta
 import 'package:notice101/features/notices/presentation/widgets/notice_filter_chips.dart';
 import 'package:notice101/features/notices/presentation/widgets/notice_header.dart';
 import 'package:notice101/features/notices/presentation/widgets/notice_skeleton.dart';
+import 'package:notice101/shared/widgets/debug_tools_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/test_fakes.dart';
@@ -165,6 +169,71 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('4 unread'), findsOneWidget);
+  });
+
+  testWidgets('developer tools switches toggle mock flags at 360px', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final flags = DebugFailureFlags();
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        retry: (_, _) => null,
+        overrides: [
+          localStorageServiceProvider.overrideWithValue(storage),
+          appDependenciesProvider.overrideWithValue(
+            AppDependencies(
+              debugFailureFlags: flags,
+              noticeRepository: FakeNoticeRepository(),
+            ),
+          ),
+        ],
+        child: EasyLocalization(
+          path: LocalizationService.translationsPath,
+          supportedLocales: LocalizationService.supportedLocales,
+          fallbackLocale: LocalizationService.fallbackLocale,
+          startLocale: const Locale('en'),
+          saveLocale: false,
+          assetLoader: _PreloadedAssetLoader(translations),
+          child: Builder(
+            builder: (context) => MaterialApp(
+              theme: AppTheme.light,
+              darkTheme: AppTheme.dark,
+              locale: context.locale,
+              supportedLocales: context.supportedLocales,
+              localizationsDelegates: context.localizationDelegates,
+              home: const Scaffold(body: DebugToolsSheet()),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Developer tools'), findsOneWidget);
+    expect(find.text('5-second GET delay'), findsOneWidget);
+
+    final failGetSwitch = find.descendant(
+      of: find.byKey(DebugToolsSheet.failNextGetKey),
+      matching: find.byWidgetPredicate(
+        (widget) => widget is Switch || widget is CupertinoSwitch,
+      ),
+    );
+    expect(failGetSwitch, findsOneWidget);
+
+    await tester.tap(failGetSwitch);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(flags.failNextGet, isTrue);
+
+    await tester.tap(failGetSwitch);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(flags.failNextGet, isFalse);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('tapping a notice expands it and clears the unread signal', (

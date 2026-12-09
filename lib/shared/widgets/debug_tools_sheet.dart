@@ -16,6 +16,12 @@ class DebugToolsSheet extends ConsumerWidget {
   static Future<void> show(BuildContext context) {
     return showModalBottomSheet<void>(
       context: context,
+      showDragHandle: true,
+      useSafeArea: true,
+      backgroundColor: context.palette.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+      ),
       isScrollControlled: true,
       builder: (_) => const DebugToolsSheet(),
     );
@@ -23,14 +29,13 @@ class DebugToolsSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final palette = context.palette;
     final flags = ref.watch(appDependenciesProvider).debugFailureFlags;
 
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,
-          AppSpacing.sm,
+          AppSpacing.xs,
           AppSpacing.xl,
           AppSpacing.xl,
         ),
@@ -41,17 +46,6 @@ class DebugToolsSheet extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: palette.border,
-                      borderRadius: AppRadius.allPill,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
                 Row(
                   children: [
                     Expanded(
@@ -65,7 +59,8 @@ class DebugToolsSheet extends ConsumerWidget {
                       icon: const Icon(Icons.close_rounded, size: 20),
                       tooltip: context.tr('actions.close'),
                       style: IconButton.styleFrom(
-                        foregroundColor: palette.textSecondary,
+                        foregroundColor: context.palette.textSecondary,
+                        minimumSize: const Size(40, 40),
                       ),
                     ),
                   ],
@@ -73,26 +68,26 @@ class DebugToolsSheet extends ConsumerWidget {
                 Text(
                   context.tr('dev.subtitle'),
                   style: context.textStyles.bodySmall?.copyWith(
-                    color: palette.textSecondary,
+                    color: context.palette.textSecondary,
                     height: 1.5,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _DebugSwitchTile(
+                DeveloperToolSwitchTile(
                   key: failNextGetKey,
                   title: context.tr('dev.failNextGet'),
                   description: context.tr('dev.failNextGetDescription'),
                   value: flags.failNextGet,
                   onChanged: (value) => flags.failNextGet = value,
                 ),
-                _DebugSwitchTile(
+                DeveloperToolSwitchTile(
                   key: failNextSaveKey,
                   title: context.tr('dev.failNextSave'),
                   description: context.tr('dev.failNextSaveDescription'),
                   value: flags.failNextSave,
                   onChanged: (value) => flags.failNextSave = value,
                 ),
-                _DebugSwitchTile(
+                DeveloperToolSwitchTile(
                   key: emptyListKey,
                   title: context.tr('dev.emptyList'),
                   description: context.tr('dev.emptyListDescription'),
@@ -100,42 +95,7 @@ class DebugToolsSheet extends ConsumerWidget {
                   onChanged: (value) => flags.returnEmptyNotices = value,
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                Container(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  decoration: BoxDecoration(
-                    color: palette.surfaceMuted,
-                    borderRadius: AppRadius.allMd,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.timer_outlined,
-                        size: 20,
-                        color: palette.primary,
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.tr('dev.delay'),
-                              style: context.textStyles.labelLarge,
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              context.tr('dev.delayDescription'),
-                              style: context.textStyles.bodySmall?.copyWith(
-                                color: palette.textSecondary,
-                                height: 1.45,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                const GetDelayInfoCard(),
               ],
             );
           },
@@ -145,8 +105,8 @@ class DebugToolsSheet extends ConsumerWidget {
   }
 }
 
-class _DebugSwitchTile extends StatelessWidget {
-  const _DebugSwitchTile({
+class DeveloperToolSwitchTile extends StatelessWidget {
+  const DeveloperToolSwitchTile({
     super.key,
     required this.title,
     required this.description,
@@ -161,22 +121,26 @@ class _DebugSwitchTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
-
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: context.textStyles.titleSmall),
-                const SizedBox(height: 2),
+                Text(
+                  title,
+                  style: context.textStyles.titleSmall?.copyWith(
+                    color: context.palette.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xxs),
                 Text(
                   description,
                   style: context.textStyles.bodySmall?.copyWith(
-                    color: palette.textSecondary,
+                    color: context.palette.textSecondary,
                     height: 1.45,
                   ),
                 ),
@@ -185,6 +149,51 @@ class _DebugSwitchTile extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.md),
           Switch.adaptive(value: value, onChanged: onChanged),
+        ],
+      ),
+    );
+  }
+}
+
+class GetDelayInfoCard extends StatelessWidget {
+  const GetDelayInfoCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: palette.surfaceMuted,
+        borderRadius: AppRadius.allMd,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(Icons.timer_outlined, size: 20, color: palette.primary),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.tr('dev.delay'),
+                  style: context.textStyles.labelLarge?.copyWith(
+                    color: palette.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  context.tr('dev.delayDescription'),
+                  style: context.textStyles.bodySmall?.copyWith(
+                    color: palette.textSecondary,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

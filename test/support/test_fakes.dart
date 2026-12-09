@@ -1,5 +1,6 @@
 import 'package:notice101/core/utils/result.dart';
 import 'package:notice101/features/notices/domain/entities/notice.dart';
+import 'package:notice101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:notice101/features/notices/domain/usecases/get_notices.dart';
 import 'package:notice101/features/notices/domain/usecases/mark_all_notices_as_read.dart';
 import 'package:notice101/features/notices/domain/usecases/mark_notice_as_read.dart';
@@ -64,4 +65,16 @@ class FakeMarkAllNoticesAsRead implements MarkAllNoticesAsRead {
     callCount++;
     return handler();
   }
+}
+
+class FakeNoticeRepository implements NoticeRepository {
+  @override
+  Future<List<Notice>> getNotices({bool unreadOnly = false}) async =>
+      const <Notice>[];
+
+  @override
+  Future<void> markAsRead(String noticeId) async {}
+
+  @override
+  Future<int> markAllAsRead() async => 0;
 }

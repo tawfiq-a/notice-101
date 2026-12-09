@@ -38,7 +38,7 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.screen,
-        AppSpacing.xs,
+        AppSpacing.sm,
         AppSpacing.screen,
         AppSpacing.xxxl,
       ),

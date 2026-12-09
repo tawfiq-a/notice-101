@@ -72,7 +72,7 @@ class _LocaleOption extends StatelessWidget {
             child: AnimatedContainer(
               duration: AppConstants.chipSelectionDuration,
               curve: Curves.easeOutCubic,
-              constraints: const BoxConstraints(minWidth: 38, minHeight: 30),
+              constraints: const BoxConstraints(minWidth: 44, minHeight: 38),
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
               decoration: BoxDecoration(

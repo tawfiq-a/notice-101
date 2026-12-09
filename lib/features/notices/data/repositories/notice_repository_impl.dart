@@ -73,12 +73,16 @@ class NoticeRepositoryImpl implements NoticeRepository {
     return updated;
   }
 
-  Future<void> _persistSnapshot(List<Notice> notices) => _persistLocally(
-    () => _local.persistSnapshot({
-      for (final notice in notices) notice.id: notice.isRead,
-    }),
-    operation: 'persist read-state snapshot',
-  );
+  Future<void> _persistSnapshot(List<Notice> notices) {
+    if (notices.isEmpty) return Future<void>.value();
+
+    return _persistLocally(
+      () => _local.persistSnapshot({
+        for (final notice in notices) notice.id: notice.isRead,
+      }),
+      operation: 'persist read-state snapshot',
+    );
+  }
 
   Future<void> _persistLocally(
     Future<void> Function() write, {
