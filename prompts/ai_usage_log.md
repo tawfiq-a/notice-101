@@ -1,0 +1,82 @@
+# AI usage log
+
+This file records how AI was used while building Notice 101. It is written to be
+accurate about what was generated, what was corrected, and what was verified.
+
+## Tooling
+
+- Agent: OpenCode coding agent (model: DeepSeek V4.1 Flash Free) running in the
+  project workspace on macOS.
+- Human: supplied the assessment brief, chose the project directory and
+  branding, reviewed running builds, and gave mid-task direction.
+- Environment: Flutter 3.44.8 / Dart 3.12.2, Android emulator.
+
+## How the work was split
+
+1. **The human wrote the brief.** It specified the feature set, feature-first
+   clean architecture, Riverpod codegen, GoRouter, Dio mock API with a 5-second
+   GET delay, Freezed, easy_localization (en/bn), optimistic updates with
+   rollback, persistence, tests, docs, screenshots and at least three commits.
+2. **The agent scaffolded and implemented.** It created the Flutter project,
+   resolved dependency versions against the installed SDK, wrote the assets
+   (translations and seed data), core utilities, the notices feature, the app
+   shell, tests and documentation.
+3. **The human reviewed the result in the editor and gave changes.** They asked
+   for three structural edits (see "Human-directed changes" below). The agent
+   applied them and re-ran the gates.
+
+## Human-directed changes
+
+- Remove `lib/bootstrap.dart` and start the app directly from `main.dart`.
+- Remove all comments from the app's hand-written Dart files.
+- Reduce `NoticesScreen` to the scaffold only, and move the view logic and
+  content widgets into dedicated widget files. This produced
+  `NoticesView` (actions + layout) and `NoticeBoardContent` (rendering states).
+
+## Corrections made during implementation
+
+- **Freezed version.** `freezed` 4.0.3 stable requires Dart ≥ 3.13. This
+  workspace runs Dart 3.12.2, so the agent pinned `freezed: ^4.0.0-dev.3`, which
+  generates against the same annotation API. Documented in the README.
+- **Riverpod 3 API.** The first controller draft used Riverpod 2 idioms. It was
+  rewritten for Riverpod 3.5: `AsyncValue.value` instead of `valueOrNull`,
+  `ProviderScope(retry: ...)` to disable auto-retry, and `@Riverpod(keepAlive:
+  true)` for long-lived controllers. Lint and runtime behaviour were checked
+  against the installed 3.5.0 source.
+- **Dio 5 exception types.** `DioExceptionType.transformTimeout` was added to
+  the timeout mapper after analysis flagged an unhandled case.
+- **Test isolation.** Widget tests initially shared `easy_localization` state
+  across tests, leaving the second test with an empty widget tree. The fix was
+  to preload the translation JSON once in `setUpAll` and inject it through a
+  small `AssetLoader`, plus a fresh `ProviderScope` per pump. This is documented
+  in `docs/architecture.md`.
+- **Analyzer/lint fixes.** Unused imports, `prefer_initializing_formals`,
+  unnecessary non-const constructors and trailing-comma rules were fixed until
+  `flutter analyze` reported no issues.
+
+## What was verified (and what was not)
+
+Verified by running:
+
+- `dart run build_runner build --delete-conflicting-outputs` — 19 outputs.
+- `dart format .` — applied.
+- `flutter analyze` — no issues.
+- `flutter test` — 42 tests pass (repository, controller, widget, storage).
+- `flutter build apk --debug` — APK built successfully.
+
+Not verified in this repository yet:
+
+- Screenshots. No images are checked in. `docs/screenshots/README.md` documents
+  the exact manual capture steps. No screenshot is claimed to exist.
+- A physical-device run. Behaviour was verified by the widget tests, the debug
+  APK build and emulator runs during development.
+
+## Honesty notes
+
+- The mock API is simulated inside the app. It is not a hosted service.
+- The 5-second delay is the default for the assessment experience and can be
+  overridden with `--dart-define`.
+- The AI did not invent test results, screenshots or commits. The numbers above
+  come from commands run in this workspace.
+- Bangla copy was generated and reviewed for natural phrasing; it is not a
+  professional translation.
