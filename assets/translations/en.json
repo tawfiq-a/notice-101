@@ -64,6 +64,7 @@
   "actions": {
     "retry": "Retry",
     "refresh": "Refresh",
+    "refreshing": "Refreshing notices…",
     "close": "Close"
   },
   "feedback": {

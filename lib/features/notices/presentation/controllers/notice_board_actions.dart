@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice101/core/widgets/app_snackbar.dart';
 import 'package:notice101/features/notices/domain/entities/notice.dart';
@@ -32,9 +32,7 @@ class NoticeBoardActions {
       context,
       message: context.tr('errors.saveFailed'),
       actionLabel: context.tr('actions.retry'),
-      onAction: () {
-        if (context.mounted) unawaited(_persistRead(context, noticeId));
-      },
+      onAction: () => unawaited(_persistRead(context, noticeId)),
     );
   }
 
@@ -50,9 +48,7 @@ class NoticeBoardActions {
         context,
         message: context.tr('errors.saveFailed'),
         actionLabel: context.tr('actions.retry'),
-        onAction: () {
-          if (context.mounted) unawaited(markAllAsRead(context));
-        },
+        onAction: () => unawaited(markAllAsRead(context)),
       );
       return;
     }
@@ -71,7 +67,12 @@ class NoticeBoardActions {
         .read(noticesControllerProvider.notifier)
         .refresh();
 
-    if (failure == null) return;
+    if (failure == null) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      }
+      return;
+    }
     if (!context.mounted) return;
 
     AppSnackbar.showError(
@@ -79,7 +80,13 @@ class NoticeBoardActions {
       message: context.tr('errors.refreshFailed'),
       actionLabel: context.tr('actions.retry'),
       onAction: () {
-        if (context.mounted) unawaited(refresh(context));
+        if (context.mounted) {
+          AppSnackbar.showInfo(
+            context,
+            message: context.tr('actions.refreshing'),
+          );
+        }
+        unawaited(refresh(context));
       },
     );
   }

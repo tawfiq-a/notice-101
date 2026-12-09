@@ -65,6 +65,29 @@ class NoticeHeader extends ConsumerWidget {
                   ),
                 ),
               ),
+              const Spacer(),
+              _HeaderIconButton(
+                key: themeToggleKey,
+                icon: isDark
+                    ? Icons.light_mode_rounded
+                    : Icons.dark_mode_rounded,
+                tooltip: context.tr(
+                  isDark ? 'header.switchToLight' : 'header.switchToDark',
+                ),
+                onPressed: () => ref
+                    .read(themeModeControllerProvider.notifier)
+                    .toggle(currentBrightness: Theme.of(context).brightness),
+              ),
+              if (kDebugMode) ...[
+                const SizedBox(width: AppSpacing.xs),
+                _HeaderIconButton(
+                  key: debugToolsKey,
+                  icon: Icons.bug_report_outlined,
+                  tooltip: context.tr('header.developerTools'),
+                  muted: true,
+                  onPressed: () => DebugToolsSheet.show(context),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: AppSpacing.sm - 2),
@@ -155,29 +178,6 @@ class NoticeHeader extends ConsumerWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: AppSpacing.xxs),
-              _HeaderIconButton(
-                key: themeToggleKey,
-                icon: isDark
-                    ? Icons.light_mode_rounded
-                    : Icons.dark_mode_rounded,
-                tooltip: context.tr(
-                  isDark ? 'header.switchToLight' : 'header.switchToDark',
-                ),
-                onPressed: () => ref
-                    .read(themeModeControllerProvider.notifier)
-                    .toggle(currentBrightness: Theme.of(context).brightness),
-              ),
-              if (kDebugMode) ...[
-                const SizedBox(width: AppSpacing.xs),
-                _HeaderIconButton(
-                  key: debugToolsKey,
-                  icon: Icons.bug_report_outlined,
-                  tooltip: context.tr('header.developerTools'),
-                  muted: true,
-                  onPressed: () => DebugToolsSheet.show(context),
-                ),
-              ],
             ],
           ),
         ],

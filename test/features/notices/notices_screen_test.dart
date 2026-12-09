@@ -376,4 +376,67 @@ void main() {
     expect(find.text('0 unread'), findsOneWidget);
     expect(saves, 2);
   });
+
+  testWidgets('failed mark all rolls back and snackbar retry succeeds', (
+    tester,
+  ) async {
+    var attempts = 0;
+    await pumpScreen(
+      tester,
+      getNotices: FakeGetNotices(
+        () async => Success([buildNotice(id: '1'), buildNotice(id: '2')]),
+      ),
+      markAllNoticesAsRead: FakeMarkAllNoticesAsRead(() async {
+        attempts++;
+        return attempts == 1
+            ? const Failure(AppFailure.server(statusCode: 500))
+            : const Success(2);
+      }),
+    );
+
+    await tester.tap(find.byKey(NoticeHeader.markAllReadKey));
+    await tester.pumpAndSettle();
+
+    expect(find.text('2 unread'), findsOneWidget);
+    expect(find.text("Couldn't save. Try again."), findsOneWidget);
+
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('0 unread'), findsOneWidget);
+    expect(find.text('All notices marked as read.'), findsOneWidget);
+    expect(attempts, 2);
+  });
+
+  testWidgets('failed pull refresh offers a retry that reloads the list', (
+    tester,
+  ) async {
+    var calls = 0;
+    final getNotices = FakeGetNotices(() async {
+      calls++;
+      if (calls == 2) return const Failure(AppFailure.timeout());
+      return Success(
+        calls == 1
+            ? [buildNotice(id: '1')]
+            : [buildNotice(id: '1'), buildNotice(id: '2')],
+      );
+    });
+    await pumpScreen(tester, getNotices: getNotices);
+    expect(find.byType(NoticeCard), findsOneWidget);
+
+    final indicator = tester.state<RefreshIndicatorState>(
+      find.byType(RefreshIndicator),
+    );
+    final refreshFuture = indicator.show();
+    await tester.pumpAndSettle();
+    await refreshFuture;
+
+    expect(find.text("Couldn't refresh notices."), findsOneWidget);
+
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+
+    expect(getNotices.callCount, 3);
+    expect(find.byType(NoticeCard), findsNWidgets(2));
+  });
 }

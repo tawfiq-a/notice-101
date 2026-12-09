@@ -88,9 +88,20 @@ class RefreshableContent extends StatelessWidget {
       onRefresh: onRefresh,
       color: context.palette.primary,
       backgroundColor: context.palette.surface,
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [SliverFillRemaining(hasScrollBody: false, child: child)],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: child,
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
