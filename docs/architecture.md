@@ -47,8 +47,10 @@ imports live in `presentation`, `core` and `shared`, never in `domain`.
 1. bind Flutter, initialize localization (easy_localization metadata + Bangla
    date symbols);
 2. `AppInitializer.initialize()` loads `SharedPreferences`, reads the bundled
-   notice seed, creates `DebugFailureFlags`, builds `MockApiServer`, wraps it in
-   `MockApiAdapter`, creates the Dio client, and constructs the repository;
+   notice seed, creates `DebugFailureFlags` (restored from storage, so an
+   armed failure survives a restart for manual state review), builds
+   `MockApiServer`, wraps it in `MockApiAdapter`, creates the Dio client,
+   and constructs the repository;
 3. `runApp` overrides `localStorageServiceProvider` and
    `appDependenciesProvider` with those instances.
 

@@ -1,43 +1,41 @@
 # Screenshots
 
-No screenshots are checked in yet. Capture them from a running build.
+Captured from the debug build on an Android emulator (`emulator-5554`,
+1080×2400) with `adb exec-out screencap -p`. The mock API runs in-process, so
+states are triggered with the developer tools sheet (bug icon in the header,
+debug builds only) instead of toggling the device network.
 
-## Setup
+## Captured set
+
+| File | How it was triggered |
+| --- | --- |
+| `01-loading.png` | Fresh launch; captured within the default 5-second GET delay. Skeleton cards are visible. |
+| `02-list-all.png` | Waited for the load. All filter shows 8 notices, 4 unread (dot, NEW badge, bold title, tinted surface, left accent). |
+| `03-expanded.png` | Tapped a notice in Bangla: it expanded in place, marked read instantly, unread count dropped. Attachment chip visible in the body. |
+| `04-dark.png` | Header theme toggle. |
+| `05-bangla.png` | Header language switcher set to বাংলা. |
+| `06-rollback-snackbar.png` | Developer tools → "Fail next SAVE once" on, closed the sheet, tapped an unread card. The save failed, the card rolled back to unread, and the snackbar offered Retry. |
+| `07-unread-empty.png` | Marked every notice read, then selected the Unread filter. |
+| `08-empty-all.png` | Developer tools → "Return an empty notice list" on, close, pull to refresh. |
+| `09-error.png` | Developer tools → "Fail next GET once" on, restart the app: the first load fails and shows the friendly error state with Retry. Tapping Retry loaded the list. |
+| `10-debug-tools.png` | Bug icon in the header. |
+| `11-after-restart.png` | After marking all read, force-stopped and relaunched: 0 unread, proving read states survive a restart. |
+
+## Re-capture steps
 
 ```bash
 flutter pub get
-flutter run          # 5-second GET delay by default
+flutter build apk --debug
+adb install -r build/app/outputs/flutter-apk/app-debug.apk
 ```
 
-Use a 390×844 logical-pixel device (Pixel-class emulator) so the captures match
-each other. Keep the system text scale at 100%.
-
-## Capture list
-
-1. `01-all-light.png` — All filter, at least two unread cards visible, light
-   theme.
-2. `02-expanded-dark.png` — tap an unread card to expand it, then use the header
-   moon/sun button to switch theme. Capture the expanded body.
-3. `03-unread-empty.png` — mark all read, switch to the Unread filter.
-4. `04-loading.png` — pull to refresh and capture within the 5-second window.
-5. `05-error.png` — open Developer tools, enable "Fail next GET once", close the
-   sheet, pull to refresh. Capture the error state with Retry.
-6. `06-bangla.png` — switch the header language toggle to `বাং`.
-7. `07-debug-tools.png` — open the bug icon in the header.
-
-## Commands
-
-Android emulator:
+1. Clear app data for a fresh board: `adb shell pm clear com.notice101.notice101`
+2. Launch, then immediately capture the skeleton (the delay is 5 seconds by
+   default; override with `--dart-define=MOCK_GET_DELAY_MS=...` when running
+   via `flutter run`).
+3. For the empty and error states, use the developer tools sheet as described
+   in the table above, then capture with:
 
 ```bash
-adb shell screencap -p /sdcard/notice101.png
-adb pull /sdcard/notice101.png docs/screenshots/01-all-light.png
+adb exec-out screencap -p > docs/screenshots/<name>.png
 ```
-
-iOS simulator:
-
-```bash
-xcrun simctl io booted screenshot docs/screenshots/01-all-light.png
-```
-
-Rename each file to match the list above. Do not commit placeholder images.

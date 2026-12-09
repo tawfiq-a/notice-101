@@ -22,21 +22,23 @@ use cases, and a presentation layer that never imports `data/`.
 
 ## Screenshots
 
-Screenshots live in `docs/screenshots/`. They are captured manually from a
-running build (see `docs/screenshots/README.md` for the exact steps); the
-directory is created but contains no images yet.
-
-Planned set:
+Screenshots live in `docs/screenshots/`. They were captured from the debug
+build on an Android emulator (1080×2400); `docs/screenshots/README.md`
+documents how each state was triggered.
 
 | File | State |
 | --- | --- |
-| `01-all-light.png` | All filter, unread badges, light theme |
-| `02-expanded-dark.png` | Expanded card, dark theme |
-| `03-unread-empty.png` | Unread filter empty state |
-| `04-loading.png` | 5-second skeleton loading |
-| `05-error.png` | Friendly error + Retry |
-| `06-bangla.png` | Bangla locale |
-| `07-debug-tools.png` | Developer tools sheet |
+| `01-loading.png` | Skeleton placeholders during the 5-second GET delay |
+| `02-list-all.png` | All filter, unread cards marked without colour alone |
+| `03-expanded.png` | Notice opened in place (Bangla), read instantly |
+| `04-dark.png` | Dark theme |
+| `05-bangla.png` | Bangla locale |
+| `06-rollback-snackbar.png` | Failed save rolled back, snackbar offers Retry |
+| `07-unread-empty.png` | Unread filter empty state ("You're all caught up!") |
+| `08-empty-all.png` | Empty board ("No notices yet") |
+| `09-error.png` | Load failure with friendly message and Retry |
+| `10-debug-tools.png` | Developer tools sheet |
+| `11-after-restart.png` | After relaunch: read states survived the restart |
 
 ## Features
 
@@ -143,15 +145,19 @@ A bug icon appears in the header **only in debug builds** (`kDebugMode`). It
 opens the developer tools sheet with three switches and the current delay:
 
 1. **Fail next GET once** — the next fetch fails with a server error and the
-   switch resets. Use it, then pull to refresh or press Retry to see the error
-   state; the next attempt succeeds.
+   switch resets. Pull to refresh to see the refresh-failed snackbar, or arm
+   it, restart the app, and the first load shows the full error state;
+   pressing Retry then loads the list.
 2. **Fail next SAVE once** — the next read save fails, so the optimistic card
    flips back and a snackbar offers Retry. Use it, then tap an unread card.
 3. **Return an empty notice list** — fetches return no notices until the switch
    is turned off. Use it, then pull to refresh to see the "No notices yet" state.
 
-All three are one-shot or device-local; none exist in release builds. The same
-states can also be produced by running with the delay overrides above.
+The switches are persisted device-locally (so an armed failure survives a
+restart for review) and the fail switches are one-shot: each clears itself
+when the request consumes it. None of this exists in release builds. The
+slow loading state can also be produced by running with the delay overrides
+above.
 
 ## Localization and theme
 
@@ -179,7 +185,7 @@ The suite covers:
   states, mark all, error + retry, failed save + snackbar retry;
 - local storage persistence and corrupted-data recovery.
 
-`flutter test` was last run green with **42 tests**.
+`flutter test` was last run green with **43 tests**.
 
 ## Deliberate deviations
 

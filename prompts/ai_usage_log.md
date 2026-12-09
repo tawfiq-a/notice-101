@@ -63,15 +63,27 @@ Verified by running:
 - `dart run build_runner build --delete-conflicting-outputs` — 19 outputs.
 - `dart format .` — applied.
 - `flutter analyze` — no issues.
-- `flutter test` — 42 tests pass (repository, controller, widget, storage).
+- `flutter test` — 43 tests pass (repository, controller, widget, storage).
 - `flutter build apk --debug` — APK built successfully.
+
+Verified in this repository:
+
+- Screenshots. Eleven captures in `docs/screenshots/` taken from the debug
+  build on the Android emulator (`emulator-5554`): loading skeleton within
+  the 5-second delay, list, expanded-in-place, dark theme, Bangla, save
+  rollback snackbar, unread-empty, empty board, load error with Retry,
+  developer tools, and read states surviving a restart. Failure states were
+  triggered with the in-app developer tools (the mock API runs in-process,
+  so toggling the device network has no effect). Debug failure switches
+  were later made persistent across restarts so the full error state can be
+  armed and then shown on the next launch.
 
 Not verified in this repository yet:
 
-- Screenshots. No images are checked in. `docs/screenshots/README.md` documents
-  the exact manual capture steps. No screenshot is claimed to exist.
 - A physical-device run. Behaviour was verified by the widget tests, the debug
-  APK build and emulator runs during development.
+  APK build and emulator runs during development, plus the developer's own
+  device run that surfaced a header overflow (fixed and covered by a
+  narrow-screen widget test).
 
 ## Honesty notes
 
