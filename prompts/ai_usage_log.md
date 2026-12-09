@@ -29,9 +29,10 @@ accurate about what was generated, what was corrected, and what was verified.
 
 - Remove `lib/bootstrap.dart` and start the app directly from `main.dart`.
 - Remove all comments from the app's hand-written Dart files.
-- Reduce `NoticesScreen` to the scaffold only, and move the view logic and
-  content widgets into dedicated widget files. This produced
-  `NoticesView` (actions + layout) and `NoticeBoardContent` (rendering states).
+- Keep the board layout — the watches, header, filter chips and content
+  area — inside `NoticesScreen`, together with its user-action handlers.
+  Rendering of the loading/error/empty/list states lives in the separate
+  `NoticeBoardContent` widget.
 
 ## Corrections made during implementation
 

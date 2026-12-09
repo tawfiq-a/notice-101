@@ -79,7 +79,7 @@ lib/
       domain/     # entities, repository contract, use cases (no Flutter)
       data/       # Dio data source, SharedPreferences data source, models,
                   # repository implementation, mock seed loader
-      presentation/  # controllers, providers, screen, view, widgets
+      presentation/  # controllers, providers, screen, widgets
   shared/         # AppLocale, AppScaffold, LanguageSwitcher, DebugToolsSheet
   main.dart       # startup: localization, storage, dependency graph, runApp
 test/

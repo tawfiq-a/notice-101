@@ -14,8 +14,7 @@
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │ presentation                                                 │
-│  NoticesScreen (scaffold only)                               │
-│  NoticesView (layout + user actions)                         │
+│  NoticesScreen (scaffold + layout + user actions)            │
 │  NoticeBoardContent, cards, badges, states, skeleton         │
 │  NoticesController (AsyncNotifier) + derived providers       │
 └───────────────────────────────┬──────────────────────────────┘
@@ -121,9 +120,10 @@ response cannot visually undo a request that is still in flight.
 
 ## Presentation composition
 
-- `NoticesScreen` contains only `AppScaffold` + `NoticesView`.
-- `NoticesView` owns the user-action handlers (snackbars, retries, tap
-  orchestration) and lays out header, filter chips and content.
+- `NoticesScreen` owns the `AppScaffold` plus the board layout: header,
+  filter chips and the content area. Its state also owns the user-action
+  handlers (snackbars, retries, tap orchestration), kept in the screen file
+  because they are the screen's behaviour, not reusable widgets.
 - `NoticeBoardContent` is a pure renderer for `AsyncValue<NoticesState>`:
   skeleton, error, empty, or list. The same widget is tested directly through
   the screen.
