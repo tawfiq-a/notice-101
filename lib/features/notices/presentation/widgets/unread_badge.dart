@@ -51,6 +51,9 @@ class UnreadBadge extends StatelessWidget {
           ],
           Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            softWrap: false,
             style: context.textStyles.labelMedium?.copyWith(
               color: foreground,
               fontWeight: FontWeight.w700,

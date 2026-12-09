@@ -139,14 +139,32 @@ void main() {
       ),
     );
 
-    debugPrint(
-      'screens=${find.byType(NoticesScreen).evaluate().length} '
-      'easy=${find.byType(EasyLocalization).evaluate().length} '
-      'skeleton=${find.byType(NoticeSkeletonList).evaluate().length} '
-      'texts=${tester.widgetList<Text>(find.byType(Text)).map((t) => t.data).toList()}',
-    );
     expect(find.byType(NoticeCard), findsNWidgets(3));
     expect(find.text('2 unread'), findsOneWidget);
+  });
+
+  testWidgets('does not overflow the header on a narrow screen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpScreen(
+      tester,
+      getNotices: FakeGetNotices(
+        () async => Success([
+          buildNotice(id: '1'),
+          buildNotice(id: '2'),
+          buildNotice(id: '3'),
+          buildNotice(id: '4'),
+        ]),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('4 unread'), findsOneWidget);
   });
 
   testWidgets('tapping a notice expands it and clears the unread signal', (

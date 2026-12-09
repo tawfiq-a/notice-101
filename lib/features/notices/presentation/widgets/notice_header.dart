@@ -100,34 +100,32 @@ class NoticeHeader extends ConsumerWidget {
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
-              Flexible(
-                child: count == null
-                    ? Container(
-                        width: 88,
-                        height: 26,
-                        decoration: BoxDecoration(
-                          color: palette.surfaceMuted,
-                          borderRadius: AppRadius.allPill,
-                        ),
-                      )
-                    : UnreadBadge(
-                        label: context.tr(
-                          'header.unreadCount',
-                          namedArgs: {'count': '$count'},
-                        ),
-                        showDot: count > 0,
-                        backgroundColor: count > 0
-                            ? palette.primarySoft
-                            : palette.successSoft,
-                        foregroundColor: count > 0
-                            ? palette.primary
-                            : palette.success,
-                        dotColor: palette.success,
+              count == null
+                  ? Container(
+                      width: 88,
+                      height: 26,
+                      decoration: BoxDecoration(
+                        color: palette.surfaceMuted,
+                        borderRadius: AppRadius.allPill,
                       ),
-              ),
+                    )
+                  : UnreadBadge(
+                      label: context.tr(
+                        'header.unreadCount',
+                        namedArgs: {'count': '$count'},
+                      ),
+                      showDot: count > 0,
+                      backgroundColor: count > 0
+                          ? palette.primarySoft
+                          : palette.successSoft,
+                      foregroundColor: count > 0
+                          ? palette.primary
+                          : palette.success,
+                      dotColor: palette.success,
+                    ),
               const Spacer(),
               Flexible(
-                flex: 3,
+                flex: 6,
                 child: TextButton.icon(
                   key: markAllReadKey,
                   onPressed: count != null && count > 0 && !isMarkingAll
@@ -144,6 +142,7 @@ class NoticeHeader extends ConsumerWidget {
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    softWrap: false,
                   ),
                   style: TextButton.styleFrom(
                     foregroundColor: palette.primary,
