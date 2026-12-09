@@ -1,9 +1,17 @@
 import 'package:flutter/foundation.dart';
 
 class DebugFailureFlags extends ChangeNotifier {
-  bool _failNextGet = false;
-  bool _failNextSave = false;
-  bool _returnEmptyNotices = false;
+  DebugFailureFlags({
+    bool initialFailNextGet = false,
+    bool initialFailNextSave = false,
+    bool initialReturnEmptyNotices = false,
+  }) : _failNextGet = initialFailNextGet,
+       _failNextSave = initialFailNextSave,
+       _returnEmptyNotices = initialReturnEmptyNotices;
+
+  bool _failNextGet;
+  bool _failNextSave;
+  bool _returnEmptyNotices;
 
   bool get failNextGet => _failNextGet;
   bool get failNextSave => _failNextSave;
