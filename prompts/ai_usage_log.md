@@ -63,7 +63,7 @@ Verified by running:
 - `dart run build_runner build --delete-conflicting-outputs` — 19 outputs.
 - `dart format .` — applied.
 - `flutter analyze` — no issues.
-- `flutter test` — 43 tests pass (repository, controller, widget, storage).
+- `flutter test` — 45 tests pass (repository, controller, widget, storage).
 - `flutter build apk --debug` — APK built successfully.
 
 Verified in this repository:

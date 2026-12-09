@@ -185,7 +185,7 @@ The suite covers:
   states, mark all, error + retry, failed save + snackbar retry;
 - local storage persistence and corrupted-data recovery.
 
-`flutter test` was last run green with **43 tests**.
+`flutter test` was last run green with **45 tests**.
 
 ## Deliberate deviations
 

@@ -18,7 +18,7 @@ debug builds only) instead of toggling the device network.
 | `07-unread-empty.png` | Marked every notice read, then selected the Unread filter. |
 | `08-empty-all.png` | Developer tools → "Return an empty notice list" on, close, pull to refresh. |
 | `09-error.png` | Developer tools → "Fail next GET once" on, restart the app: the first load fails and shows the friendly error state with Retry. Tapping Retry loaded the list. |
-| `10-debug-tools.png` | Bug icon in the header. |
+| `10-debug-tools.png` | Bug icon in the header; the empty-list switch is on (cyan track), the others off. |
 | `11-after-restart.png` | After marking all read, force-stopped and relaunched: 0 unread, proving read states survive a restart. |
 
 ## Re-capture steps
