@@ -1,0 +1,101 @@
+{
+  "app": {
+    "name": "Notice 101",
+    "title": "Notice Board",
+    "subtitle": "Stay updated with your latest announcements."
+  },
+  "header": {
+    "unreadCount": "{count} unread",
+    "markAllRead": "Mark all read",
+    "markingAllRead": "Marking all as read",
+    "language": "Language",
+    "theme": "Theme",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme",
+    "developerTools": "Developer tools"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "showAll": "Show all notices",
+    "showUnread": "Show unread notices only"
+  },
+  "categories": {
+    "academic": "Academic",
+    "exam": "Exam",
+    "event": "Event",
+    "general": "General",
+    "urgent": "Urgent"
+  },
+  "notice": {
+    "new": "NEW",
+    "attachment": "Attachment",
+    "read": "Read",
+    "unread": "Unread",
+    "expand": "Show details",
+    "collapse": "Hide details",
+    "openNotice": "Open notice: {title}"
+  },
+  "empty": {
+    "all": {
+      "title": "No notices yet",
+      "description": "You're all caught up. New announcements will appear here."
+    },
+    "unread": {
+      "title": "You're all caught up!",
+      "description": "You have read all your notices. Check back later for updates."
+    }
+  },
+  "error": {
+    "title": "Couldn't load notices",
+    "description": "Something went wrong while loading the notices. Please check your connection and try again."
+  },
+  "errors": {
+    "network": "You appear to be offline. Check your connection and try again.",
+    "timeout": "The request took too long. Please try again.",
+    "server": "Something went wrong on our side. Please try again.",
+    "notFound": "We couldn't find what you were looking for.",
+    "parsing": "We received an unexpected response. Please try again.",
+    "storage": "We couldn't save your change on this device. Please try again.",
+    "unknown": "Something unexpected happened. Please try again.",
+    "saveFailed": "Couldn't save. Try again.",
+    "refreshFailed": "Couldn't refresh notices."
+  },
+  "actions": {
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "close": "Close"
+  },
+  "feedback": {
+    "markAllReadSuccess": "All notices marked as read."
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{count}m ago",
+    "hoursAgo": "{count}h ago",
+    "daysAgo": "{count}d ago"
+  },
+  "dev": {
+    "title": "Developer tools",
+    "subtitle": "Mock API controls for reviewing loading, empty and failure states. These options are hidden in release builds.",
+    "failNextGet": "Fail next GET once",
+    "failNextGetDescription": "The next notice fetch fails with a server error and the switch resets automatically.",
+    "failNextSave": "Fail next SAVE once",
+    "failNextSaveDescription": "The next read request fails so the optimistic update rolls back.",
+    "emptyList": "Return an empty notice list",
+    "emptyListDescription": "Fetches return no notices until this is turned off.",
+    "delay": "5-second GET delay",
+    "delayDescription": "Assessment mode is on: every notice fetch waits five seconds to keep the skeleton visible."
+  },
+  "route": {
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The page you were looking for doesn't exist."
+  },
+  "a11y": {
+    "languageEnglish": "English",
+    "languageBangla": "বাংলা",
+    "unreadNotice": "Unread notice",
+    "readNotice": "Read notice",
+    "loadingNotices": "Loading notices"
+  }
+}

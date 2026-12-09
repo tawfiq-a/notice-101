@@ -1,0 +1,93 @@
+{
+  "server_time": "2026-12-09T10:30:00+06:00",
+  "notices": [
+    {
+      "id": "ntc-2026-1208-exam",
+      "category": "exam",
+      "title_en": "Mid-semester examination schedule published",
+      "title_bn": "মধ্যসেমিস্টার পরীক্ষার সময়সূচি প্রকাশিত",
+      "body_en": "The mid-semester examination for Spring 2026 begins on 20 December. The detailed schedule is available on the department notice board and the student portal. Students with backlog courses should contact the examination office by 15 December.",
+      "body_bn": "স্প্রিং ২০২৬-এর মধ্যসেমিস্টার পরীক্ষা ২০ ডিসেম্বর শুরু হবে। বিস্তারিত সময়সূচি বিভাগীয় নোটিশ বোর্ড এবং শিক্ষার্থী পোর্টালে পাওয়া যাবে। ব্যাকলগ কোর্স থাকা শিক্ষার্থীদের ১৫ ডিসেম্বরের মধ্যে পরীক্ষা অফিসে যোগাযোগ করতে হবে।",
+      "published_at": "2026-12-08T09:15:00+06:00",
+      "is_read": false,
+      "attachment_url": "https://notice101.example.edu/schedule/mid-semester-spring-2026.pdf"
+    },
+    {
+      "id": "ntc-2026-1207-library",
+      "category": "academic",
+      "title_en": "Library hours extended during finals week",
+      "title_bn": "ফাইনাল সপ্তাহে লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "From 12 to 22 December, the central library will remain open from 8:00 AM to 11:00 PM. The quiet study zone on the third floor can be reserved through the library desk.",
+      "body_bn": "১২ থেকে ২২ ডিসেম্বর পর্যন্ত কেন্দ্রীয় লাইব্রেরি সকাল ৮টা থেকে রাত ১১টা পর্যন্ত খোলা থাকবে। তৃতীয় তলার শান্ত অধ্যয়ন কক্ষ লাইব্রেরি ডেস্ক থেকে সংরক্ষণ করা যাবে।",
+      "published_at": "2026-12-07T16:40:00+06:00",
+      "is_read": false,
+      "attachment_url": null
+    },
+    {
+      "id": "ntc-2026-1206-fees",
+      "category": "urgent",
+      "title_en": "Tuition fee payment deadline: 18 December",
+      "title_bn": "টিউশন ফি পরিশোধের শেষ তারিখ: ১৮ ডিসেম্বর",
+      "body_en": "Students who have not cleared the current semester tuition fee are requested to pay by 18 December to avoid a late fee. Payments can be made through the online portal or at the accounts office.",
+      "body_bn": "বর্তমান সেমিস্টারের টিউশন ফি পরিশোধ না করা শিক্ষার্থীদের ১৮ ডিসেম্বরের মধ্যে ফি পরিশোধ করতে অনুরোধ করা হচ্ছে, যাতে বিলম্ব ফি এড়ানো যায়। পেমেন্ট অনলাইন পোর্টাল অথবা অ্যাকাউন্টস অফিসে করা যাবে।",
+      "published_at": "2026-12-06T11:05:00+06:00",
+      "is_read": false,
+      "attachment_url": "https://notice101.example.edu/fees/payment-guidelines.pdf"
+    },
+    {
+      "id": "ntc-2026-1204-techfest",
+      "category": "event",
+      "title_en": "Campus Tech Fest 2026: registration open",
+      "title_bn": "ক্যাম্পাস টেক ফেস্ট ২০২৬: নিবন্ধন শুরু",
+      "body_en": "Registration for Campus Tech Fest 2026 is now open. This year's programme includes a 24-hour hackathon, a robotics showcase and a project exhibition. Register by 14 December at the student affairs office or through the online form.",
+      "body_bn": "ক্যাম্পাস টেক ফেস্ট ২০২৬-এর নিবন্ধন শুরু হয়েছে। এবারের আয়োজনে থাকছে ২৪ ঘণ্টার হ্যাকাথন, রোবোটিক্স প্রদর্শনী এবং প্রজেক্ট এক্সিবিশন। ১৪ ডিসেম্বরের মধ্যে শিক্ষার্থী বিষয়ক অফিস অথবা অনলাইন ফর্মে নিবন্ধন করুন।",
+      "published_at": "2026-12-04T13:20:00+06:00",
+      "is_read": true,
+      "attachment_url": "https://notice101.example.edu/events/tech-fest-2026"
+    },
+    {
+      "id": "ntc-2026-1202-scholarship",
+      "category": "academic",
+      "title_en": "Merit scholarship applications now open",
+      "title_bn": "মেধাবৃত্তির আবেদন শুরু হয়েছে",
+      "body_en": "Applications for the 2026 merit scholarship are open until 30 December. Applicants need a cumulative GPA of 3.75 or above, an academic transcript and one recommendation letter from a faculty member.",
+      "body_bn": "২০২৬ সালের মেধাবৃত্তির আবেদন ৩০ ডিসেম্বর পর্যন্ত চলবে। আবেদনকারীদের সর্বনিম্ন ৩.৭৫ সিজিপিএ, একাডেমিক ট্রান্সক্রিপ্ট এবং একজন শিক্ষকের সুপারিশপত্র জমা দিতে হবে।",
+      "published_at": "2026-12-02T10:00:00+06:00",
+      "is_read": true,
+      "attachment_url": null
+    },
+    {
+      "id": "ntc-2026-1201-routine",
+      "category": "academic",
+      "title_en": "Class routine updated for CSE 3rd semester",
+      "title_bn": "সিএসই তৃতীয় সেমিস্টারের ক্লাস রুটিন হালনাগাদ",
+      "body_en": "The Database Systems lab for CSE 3rd semester has moved to Thursday at 2:00 PM in Room 402, effective from 10 December. No other classes have been changed.",
+      "body_bn": "সিএসই তৃতীয় সেমিস্টারের ডেটাবেজ সিস্টেমস ল্যাব ১০ ডিসেম্বর থেকে প্রতি বৃহস্পতিবার দুপুর ২টায় ৪০২ নম্বর কক্ষে অনুষ্ঠিত হবে। অন্য কোনো ক্লাসের সময় পরিবর্তন হয়নি।",
+      "published_at": "2026-12-01T15:10:00+06:00",
+      "is_read": false,
+      "attachment_url": null
+    },
+    {
+      "id": "ntc-2026-1129-health",
+      "category": "general",
+      "title_en": "Free health check-up and vaccination drive",
+      "title_bn": "বিনামূল্যে স্বাস্থ্য পরীক্ষা ও টিকাদান কর্মসূচি",
+      "body_en": "The university medical centre is organising a free health check-up and vaccination drive on 10 December from 9:00 AM to 4:00 PM. Students should bring their university ID card.",
+      "body_bn": "বিশ্ববিদ্যালয়ের মেডিকেল সেন্টার ১০ ডিসেম্বর সকাল ৯টা থেকে বিকেল ৪টা পর্যন্ত বিনামূল্যে স্বাস্থ্য পরীক্ষা ও টিকাদান কর্মসূচির আয়োজন করেছে। শিক্ষার্থীদের বিশ্ববিদ্যালয়ের আইডি কার্ড সঙ্গে আনতে হবে।",
+      "published_at": "2026-11-29T08:30:00+06:00",
+      "is_read": true,
+      "attachment_url": null
+    },
+    {
+      "id": "ntc-2026-1127-break",
+      "category": "general",
+      "title_en": "Winter break announcement",
+      "title_bn": "শীতকালীন ছুটির ঘোষণা",
+      "body_en": "The campus will remain closed from 24 December to 1 January for the winter break. Online library services and the student portal will stay available throughout the holiday.",
+      "body_bn": "শীতকালীন ছুটির জন্য ২৪ ডিসেম্বর থেকে ১ জানুয়ারি পর্যন্ত ক্যাম্পাস বন্ধ থাকবে। ছুটির সময়েও অনলাইন লাইব্রেরি সেবা এবং শিক্ষার্থী পোর্টাল চালু থাকবে।",
+      "published_at": "2026-11-27T17:45:00+06:00",
+      "is_read": true,
+      "attachment_url": null
+    }
+  ]
+}
