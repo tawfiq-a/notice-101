@@ -56,6 +56,36 @@ accurate about what was generated, what was corrected, and what was verified.
   unnecessary non-const constructors and trailing-comma rules were fixed until
   `flutter analyze` reported no issues.
 
+## Later refinement rounds
+
+After the first pass, the developer reviewed the app on a device and directed
+several rounds of changes. Each was implemented, tested and re-verified on the
+emulator rather than only described:
+
+- A header badge overflow found on device (the badge was squeezed by
+  `Flexible`) was fixed and covered by a 320px widget test.
+- A UI/UX audit pass: centralized switch theming so the developer-tools
+  switches are visible in both modes, left-aligned filter chips on a
+  consistent content boundary, proper bottom-sheet behaviour, and
+  narrow-screen (320px/360px) widget tests.
+- Snackbar retry reliability: retry actions no longer depend on a captured
+  context staying mounted, the snackbar duration was raised, and a refresh
+  retry now shows a "Refreshing notices…" confirmation while the 5-second
+  fetch runs. Mark-all and refresh snackbar-retry widget tests were added.
+- Header utilities were moved twice at the developer's direction: first to
+  the top row, then definitively to the right of the language toggle in the
+  title row.
+- The developer supplied a final five-notice dataset (classes/exams/general)
+  which replaced the original seed; Bangla spacing artifacts from copying
+  were normalized without changing the wording. Category filter chips
+  (Exams, Classes, General) were added, the eyebrow/subtitle/header unread
+  badge were removed, the title became just "Notices", and the attachment
+  indicator was removed from cards.
+- A final audit removed dead code that no longer had a caller (attachment
+  field/getter, unused translation keys, an unused constant and an unused
+  debug reset method) and caught a real bug: an empty server response used
+  to wipe persisted read states. That is now guarded and regression-tested.
+
 ## What was verified (and what was not)
 
 Verified by running:

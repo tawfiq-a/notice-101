@@ -1,200 +1,210 @@
-# Architecture
+# Notice 101 — Architecture Notes
 
-## Goals
+I built Notice 101 as a student notice board that runs entirely against a
+mock API, but is structured the way I would structure it against a real
+backend. This document explains what I built, why I made the decisions I did,
+and where I deliberately stopped. If you fork this and replace one class in
+`lib/app/app_initializer.dart`, the app talks to a real server and everything
+above the data layer keeps working.
 
-1. Keep the notice feature easy to change: swap the mock API for a real one
-   without touching widgets.
-2. Make every read-state change optimistic and reversible.
-3. Keep the UI honest: one source of truth for the unread count, no hidden
-   retries, no silent data loss.
-4. Leave the seams visible in tests.
+Development process, including where I used AI assistance, is recorded in
+[`../prompts/ai_usage_log.md`](../prompts/ai_usage_log.md).
 
-## Layers
+## The goal I set myself
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ presentation                                                 │
-│  NoticesScreen (scaffold + layout)                           │
-│  NoticeBoardActions (tap / mark-all / refresh / retry)      │
-│  NoticeBoardContent, cards, badges, states, skeleton         │
-│  NoticesController (AsyncNotifier) + derived providers       │
-└───────────────────────────────┬──────────────────────────────┘
-                                │ calls use cases, reads Result
-┌───────────────────────────────▼──────────────────────────────┐
-│ domain                                                       │
-│  Notice, NoticeCategory                                      │
-│  NoticeRepository (contract)                                 │
-│  GetNotices, MarkNoticeAsRead, MarkAllNoticesAsRead          │
-│  Result<T> = Success<T> | Failure(AppFailure)                │
-└───────────────────────────────▲──────────────────────────────┘
-                                │ implements
-┌───────────────────────────────┴──────────────────────────────┐
-│ data                                                         │
-│  DioNoticeRemoteDataSource  ◄── Dio ◄── MockApiAdapter        │
-│  SharedPreferencesNoticeLocalDataSource  ◄── LocalStorage     │
-│  NoticeModel (Freezed + json_serializable)                   │
-│  NoticeRepositoryImpl (merge, persist, map errors)           │
-└──────────────────────────────────────────────────────────────┘
-```
+The brief had hard constraints that shaped every decision:
 
-`presentation` imports `domain` only. `data` imports `domain` only. Flutter
-imports live in `presentation`, `core` and `shared`, never in `domain`.
+- Notices come from a mock API answered after a **5-second delay**, so the
+  loading skeleton is a real state, not a spinner flashed for a frame.
+- Marking a notice read must be **optimistic with rollback** — the UI updates
+  instantly, and if the save fails the card becomes unread again with a
+  friendly snackbar, never a raw error.
+- Read state must **survive an app restart**.
+- The app must work in **English and Bangla**, light and dark.
+- Loading, empty and error states must all be reachable and reviewable.
 
-## Composition root
+My goal was to satisfy those constraints without painting myself into a
+corner: no fake loading states, no silent failures, and no state that only
+exists in a screenshot. Every failure path in the app can be triggered on a
+device from the debug-only developer tools sheet.
 
-`main.dart` is the startup sequence:
+## What the app does today
 
-1. bind Flutter, initialize localization (easy_localization metadata + Bangla
-   date symbols);
-2. `AppInitializer.initialize()` loads `SharedPreferences`, reads the bundled
-   notice seed, creates `DebugFailureFlags` (restored from storage, so an
-   armed failure survives a restart for manual state review), builds
-   `MockApiServer`, wraps it in `MockApiAdapter`, creates the Dio client,
-   and constructs the repository;
-3. `runApp` overrides `localStorageServiceProvider` and
-   `appDependenciesProvider` with those instances.
+- Lists 5 notices from `assets/data/notices.json` (categories: `classes`,
+  `exams`, `general`; 2 unread at seed).
+- Filter chips: All, Unread, Exams, Classes, General, each with a live count.
+- Tapping a card expands it in place and marks it read instantly; the unread
+  count drops at once. There is no detail screen.
+- "Mark all read" in the header, with the same optimistic behaviour.
+- Pull-to-refresh, a skeleton list that mirrors the real cards, friendly
+  empty states per filter, and a full-screen error state with Retry.
+- English/Bangla and light/dark toggles in the header, both persisted.
 
-`AppDependencies` is intentionally tiny: the debug flags and the repository.
-Use-case providers derive from it. Tests override `getNoticesProvider`,
-`markNoticeAsReadProvider`, `markAllNoticesAsReadProvider` and
-`localStorageServiceProvider`; the rest of the graph runs unmodified.
+## How it is put together
 
-Riverpod 3 retries failing providers by default. `ProviderScope(retry: ...)`
-returns `null` so a failed load stays failed until the student presses Retry.
-Otherwise a broken request would look like an endless skeleton.
-
-## Read-state model
-
-Three facts must agree: the server, the device, and the pixels.
-
-- **Server**: `POST /notices/{id}/read`, `POST /notices/read-all`.
-- **Device**: `LocalStorageService` stores `Map<String, bool>` as JSON under
-  one key, plus theme and locale.
-- **Pixels**: `NoticesState.notices` inside the controller.
-
-On load:
-
-1. fetch notices from Dio;
-2. read the local snapshot;
-3. overlay local flags on top of the API's `is_read` (local wins);
-4. persist the merged snapshot;
-5. filter to unread if requested.
-
-Persisting the merged snapshot on every load is what makes "mark all read"
-correct: it covers every notice the app has seen, not only the ones in the
-current filter.
-
-`NoticeRepositoryImpl` treats a local write failure **after** a successful
-server write as non-fatal and logs it. The server is the authority; rolling the
-optimistic UI back at that point would make the app disagree with the backend.
-A local write failure **before** any server call (e.g. during load) is also
-non-fatal for the list itself.
-
-## Optimistic updates
-
-Single notice (`NoticesController.markAsRead`):
+Feature-first clean architecture. The dependency arrow only ever points
+inward:
 
 ```
-state: notice.isRead = true, pendingNoticeIds += id
-  └─ await use case
-       ├─ success → pendingNoticeIds -= id
-       └─ failure → replace only that notice with the previous instance,
-                    pendingNoticeIds -= id, return AppFailure
+presentation ──▶ domain ◀── data
+     ▲                        ▲
+     └────── core ────────────┘
 ```
 
-Only the affected notice is replaced on rollback, so a concurrent change to a
-different card survives. The guard `previousNotice.isRead` and the pending set
-make a second tap a no-op; `isMarkingAll` blocks single updates, and a non-empty
-pending set blocks mark-all.
+- `lib/features/notices/domain/` — `Notice` entity, `NoticeRepository`
+  contract, and three use cases (`GetNotices`, `MarkNoticeAsRead`,
+  `MarkAllNoticesAsRead`) returning `Result<T>`. No Flutter, no Dio.
+- `lib/features/notices/data/` — `NoticeModel` (Freezed +
+  `json_serializable`, separate from the entity so API field names never leak
+  into the domain), a Dio data source, a `SharedPreferences` data source, and
+  `NoticeRepositoryImpl`, which is where server/local merging lives.
+- `lib/features/notices/presentation/` — `NoticesController`
+  (`AsyncNotifier`), derived providers, screen and widgets. Presentation
+  imports `domain` only; it never touches Dio or storage directly. User-event
+  handling (snackbars, retries) sits in `NoticeBoardActions` so screens stay
+  layout-only.
+- `lib/core/` — the mock HTTP stack, typed errors, storage, theme tokens,
+  localization and shared widgets.
+- `lib/app/app_initializer.dart` — the single composition root. `main.dart`
+  calls it, then overrides two providers (`localStorageServiceProvider`,
+  `appDependenciesProvider`) with the built objects. Tests override the
+  use-case providers with fakes and run the rest of the graph unchanged.
 
-Mark all (`NoticesController.markAllAsRead`):
+## Decisions I made, and why
 
-```
-previousNotices = state.notices
-state: every notice read, isMarkingAll = true
-  └─ await use case
-       ├─ success → isMarkingAll = false
-       └─ failure → restore previousNotices, isMarkingAll = false
-```
+**One state object for the board.** `NoticesState` holds the list, the set of
+notice ids with a save in flight, and an `isMarkingAll` flag. The unread count
+is derived from that one list, so the header, the Unread chip and the cards
+can never disagree. I kept the selected filter and the expanded card id in
+separate providers because changing them shouldn't rebuild (or refetch) the
+board.
 
-Refresh is skipped while a save is in flight. When a refresh does run, notices
-with a still-pending id are re-marked read in the new snapshot so a slow server
-response cannot visually undo a request that is still in flight.
+**Optimistic updates with scoped rollback.** Marking one notice read flips it
+immediately, remembers the previous instance, and on failure restores only
+that instance — a concurrent change to another card survives. Mark-all
+snapshots the whole list and restores it wholesale on failure. Guards: a
+pending id ignores a second tap, mark-all is blocked while any save is
+pending, single marks are blocked while mark-all runs, and pull-to-refresh is
+ignored during a save (a slow response can't visually undo an in-flight
+write; pending ids are re-applied after a refresh completes).
 
-## Presentation composition
+One UX detail I handled deliberately: in the Unread filter, a card I just
+opened stays on screen while expanded even though it is now read. Ripping it
+out from under the reader would be hostile; it leaves when collapsed or when
+the filter changes, while the count still drops immediately.
 
-- `NoticesScreen` owns only the `AppScaffold` plus the board layout: header,
-  filter chips and the content area.
-- `NoticeBoardActions` owns the user-action handlers (snackbars, retries, tap
-  orchestration) so no behaviour lives in the screen; the screen passes its
-  callbacks straight to the header and content widgets.
-- `NoticeBoardContent` is a pure renderer for `AsyncValue<NoticesState>`:
-  skeleton, error, empty, or list. The same widget is tested directly through
-  the screen.
-- `NoticeFilterController` and `ExpandedNoticeController` are separate
-  keep-alive notifiers; changing a filter never refetches or mutates notices.
-- `visibleNotices` keeps an expanded notice visible in the Unread filter even
-  after it becomes read, so opening a card does not rip it off the screen.
-  Collapsing it or switching filters removes it.
-- `unreadNoticeCountProvider` watches the same state, so the header badge and
-  the Unread chip can never disagree.
+**Local read flags win over the server.** On load, the repository overlays
+persisted read flags onto the API's `is_read` values and writes the merged
+snapshot back. Local-first matters because the mock server reseeds on every
+launch — without the overlay, restarting the app would un-read notices.
+Persisting the full merged snapshot is also what makes "mark all read"
+correct for every known id, not just the visible filter. One bug I found in
+my own audit: an empty server response used to overwrite the snapshot with an
+empty map and wipe read history. An empty response now skips the snapshot
+write, with a regression test.
 
-## Errors
+**A failed local write after a successful server save is not fatal.** The
+server is the authority; rolling the UI back at that point would make the app
+disagree with the backend. I log it and keep the in-memory state. The reverse
+order — never writing locally when the server rejects — is strict.
 
-- Data sources throw `AppException` (network, timeout, server, parsing,
-  storage) with `statusCode`, `cause`, `stackTrace`.
-- `ErrorMapper` converts `DioException` and unknown errors to `AppException`.
-- `NoticeRepositoryImpl` converts to `AppFailure` at the domain boundary.
-- Use cases catch `AppFailure` and return `Failure`; unexpected errors become
-  `AppFailure.unexpected` with a debug message.
-- `AppFailure.messageKey` points at a translation key; the UI never renders a
-  raw exception string.
-- The controller stores `AppFailure` as the `AsyncError` error, which the error
-  widget localizes.
+**Errors are typed end to end.** Data sources throw `AppException`
+(network/timeout/server/parsing/storage, with status code and cause);
+`ErrorMapper` converts Dio and unknown errors; the repository converts to
+`AppFailure` at the domain boundary; use cases return
+`Success`/`Failure`; the controller surfaces `AppFailure` as its
+`AsyncValue` error; the UI renders `failure.messageKey` through
+localization. The raw exception string never reaches the screen.
 
-## Storage
+**Riverpod auto-retry is off.** Riverpod 3 retries failing providers by
+default, which would hide a failed first load behind an endless skeleton.
+`ProviderScope(retry: ...)` returns null so failures stay visible until the
+student presses Retry. I also use `@Riverpod(keepAlive: true)` for the
+controller and derived providers — the board is long-lived, and refetching on
+rebuild would flicker the 5-second skeleton back in.
 
-`LocalStorageService` decodes once at startup and caches read states in memory.
-Corrupt JSON, unknown theme values and unsupported locale codes are discarded
-and logged, never fatal. Writes are awaited so callers can surface failures, but
-the repository downgrades post-server write failures to warnings.
+**The mock backend is two pieces.** `MockApiServer` owns the in-memory JSON
+store, the delays (5s GET, 0.9s SAVE, overrideable via `--dart-define`) and
+failure injection. `MockApiAdapter` only bridges that to Dio's
+`HttpClientAdapter`, so the app makes genuine HTTP calls through Dio and the
+network layer stays Flutter-free and testable. The server is seeded from
+`assets/data/notices.json` at bootstrap — the composition root is the only
+place that touches the asset bundle.
 
-## Localization
+**Debug failure flags persist across restarts.** This surprised me, but
+without it the full-screen error state is unreachable on a device: process
+death resets in-memory flags, so arming "fail next GET" and relaunching would
+silently lose it. Persisting the three developer switches (they are visible
+in the sheet on relaunch, and the fail switches are one-shot — consumed by
+the next request) makes every state reviewable. The sheet itself only exists
+in debug builds.
 
-`easy_localization` provides delegates and translations. Riverpod's
-`LocaleController` is the source of truth for the selected locale and the value
-persisted to disk; `_AppView` listens and calls `context.setLocale`, with
-`saveLocale: false` so storage stays in one place. `startLocale` is read from
-storage before the first frame.
+**One locale store, not two.** `easy_localization` wants to persist the
+locale itself; I set `saveLocale: false` and let my Riverpod
+`LocaleController` own it through `LocalStorageService`, bridging with
+`context.setLocale`. `startLocale` is read from storage before the first
+frame, so a Bangla user never sees an English flash.
 
-## Theme
+**Switches are themed centrally, not per-widget.** My first developer sheet
+used default switch colours and the OFF thumb nearly vanished against the
+sheet surface. The fix was a `SwitchThemeData` in `app_theme.dart` built from
+the palette tokens (visible track/thumb/outline for on, off and disabled in
+both brightnesses), so the sheet tiles stay dumb `Switch.adaptive`s.
 
-`AppPalette` is a `ThemeExtension` holding semantic tokens (surfaces, text
-levels, borders, primary soft, success, error soft, unread surface, skeleton,
-shadow) for light and dark. Widgets read `context.palette`, never hard-coded
-colors. Spacing, radii and text styles are separate token classes. Category
-tones use a dedicated `CategoryColors` map that resolves per brightness.
+**Freezed is pinned to a dev release, and I documented why.** `freezed`
+4.0.3 stable needs Dart ≥ 3.13; this workspace is Dart 3.12.2, and
+`riverpod_generator` 4.0.10 pins the analyzer range that the dev build
+supports. The generated API surface is identical, so this costs nothing.
+Same reason `riverpod_lint`/`custom_lint` are absent — `flutter analyze`
+with stricter lints is my static gate. No custom fonts either: tuned system
+text styles are smaller, faster, and Bangla renders with the platform font.
 
-## Testing strategy
+## What I deliberately left out
 
-- **Repository**: mocktail mocks for both data sources. Covers merge precedence,
-  snapshot persistence, unread filtering, typed failures, and local-write
-  failures on both sides of a server call.
-- **Controller**: `ProviderContainer.test()` with hand-written fakes whose
-  futures can be completed manually. Covers optimistic state, rollback, guards,
-  refresh, retry and derived providers. Auto-retry is disabled in the container.
-- **Widgets**: real `ProviderScope` + `EasyLocalization` + `MaterialApp`, with
-  translations preloaded once and injected through a small `AssetLoader` so each
-  test does not depend on the asset bundle's async behaviour.
-- **Storage**: `SharedPreferences.setMockInitialValues`, including corrupted
-  payload recovery.
+- **A real backend.** The swap point is the adapter in `app_initializer.dart`;
+  everything above it (repository contract, use cases, optimistic controller)
+  is backend-agnostic already.
+- **Pagination.** Five notices don't need it, and paging would complicate the
+  optimistic snapshot logic (mark-all currently covers every known id). With
+  a real API I'd page the fetch and scope mark-all per page/server-side.
+- **Swipe gestures.** Mark-read/unread by swipe with undo conflicts with the
+  pending-save guards and would need its own rollback story. The tap-to-open
+  model already covers the required interaction.
+- **Server-side filtering/counts.** Filtering is client-side over the fetched
+  list, which keeps chip counts instant and correct even mid-rollback.
 
-## Trade-offs
+## How I verified it
 
-- A single `NoticesState` object instead of separate list/count providers keeps
-  pending flags, counts and notices atomically consistent.
-- `keepAlive` controllers and providers avoid re-fetching when the screen
-  rebuilds; the app has one screen and one long-lived board.
-- The mock server is not a test double for the repository; tests use fakes at
-  the use-case boundary, which keeps them fast and deterministic.
-- Generated code is committed so a clone can run without build_runner.
+- **48 tests** (`flutter test`): 12 repository (merge precedence, snapshot
+  persistence incl. the empty-response regression, typed failures), 15
+  controller (optimistic apply/rollback, double-tap guards, mark-all
+  snapshot restore, refresh behaviour, derived counts), 14 widget (skeleton,
+  expand-and-read, each filter incl. categories, mark-all, error + Retry,
+  snackbar retries for save/mark-all/refresh, developer-switch toggles at
+  360px, header overflow at 320px), 7 storage (persistence across restarts,
+  corrupted-data recovery).
+- **On an emulator**, I captured all eleven screenshots in
+  `docs/screenshots/` from the debug build and viewed each one: skeleton
+  inside the 5-second delay, both empty states, the load error and its
+  Retry, the save-rollback snackbar, dark mode, Bangla, and read states
+  surviving a force-stop/relaunch.
+- **Layout audit passes** caught the issues in my own first build: a header
+  badge squeezed by `Flexible` (overflow at 320px — fixed by giving the badge
+  its natural width and letting the button flex instead), invisible switch
+  thumbs, and filter chips floating centre because the screen `Column`
+  centre-aligned them. Each fix has a test or a screenshot above.
+
+## If I had another week
+
+1. Swap the mock adapter for the real API, add auth token handling in the Dio
+   interceptor, and move counts/filtering server-side.
+2. Page the notice list and rework mark-all around server-confirmed ids.
+3. Swipe to mark read/unread with an undo snackbar, reusing the existing
+   rollback machinery.
+4. Golden tests for the card and sheet in both themes and locales.
+
+The honest development log — including the AI assistance I used and the
+corrections made along the way — is in
+[`../prompts/ai_usage_log.md`](../prompts/ai_usage_log.md). Everything claimed
+above is verifiable in this repository: run `flutter analyze` and
+`flutter test`, or open the app and trigger each state from the bug icon.
