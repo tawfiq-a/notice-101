@@ -65,7 +65,25 @@ class NoticeHeader extends ConsumerWidget {
                   ),
                 ),
               ),
-              const Spacer(),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm - 2),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  context.tr('app.title'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textStyles.headlineMedium?.copyWith(
+                    color: palette.textPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              const LanguageSwitcher(),
+              const SizedBox(width: AppSpacing.xs),
               _HeaderIconButton(
                 key: themeToggleKey,
                 icon: isDark
@@ -88,24 +106,6 @@ class NoticeHeader extends ConsumerWidget {
                   onPressed: () => DebugToolsSheet.show(context),
                 ),
               ],
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm - 2),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Text(
-                  context.tr('app.title'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textStyles.headlineMedium?.copyWith(
-                    color: palette.textPrimary,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              const LanguageSwitcher(),
             ],
           ),
           const SizedBox(height: AppSpacing.xs + 2),
