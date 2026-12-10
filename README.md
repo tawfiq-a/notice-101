@@ -177,5 +177,3 @@ tools switches, narrow-screen layout) and local storage.
 - Turning the device network off has no effect (the mock API is in-process);
   use the developer tools switches to review failure states.
 
-AI involvement in building this project is recorded honestly in
-[`prompts/ai_usage_log.md`](prompts/ai_usage_log.md).
