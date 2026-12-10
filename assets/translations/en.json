@@ -1,15 +1,11 @@
 {
   "app": {
     "name": "Notice 101",
-    "title": "Notices",
-    "subtitle": "Stay updated with your latest announcements."
+    "title": "Notices"
   },
   "header": {
-    "unreadCount": "{count} unread",
     "markAllRead": "Mark all read",
     "markingAllRead": "Marking all as read",
-    "language": "Language",
-    "theme": "Theme",
     "switchToDark": "Switch to dark theme",
     "switchToLight": "Switch to light theme",
     "developerTools": "Developer tools"
@@ -27,12 +23,8 @@
   },
   "notice": {
     "new": "NEW",
-    "attachment": "Attachment",
-    "read": "Read",
-    "unread": "Unread",
     "expand": "Show details",
-    "collapse": "Hide details",
-    "openNotice": "Open notice: {title}"
+    "collapse": "Hide details"
   },
   "empty": {
     "all": {
@@ -93,8 +85,6 @@
   "a11y": {
     "languageEnglish": "English",
     "languageBangla": "বাংলা",
-    "unreadNotice": "Unread notice",
-    "readNotice": "Read notice",
-    "loadingNotices": "Loading notices"
+    "unreadNotice": "Unread notice"
   }
 }

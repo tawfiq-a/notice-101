@@ -1,15 +1,11 @@
 {
   "app": {
     "name": "নোটিশ ১০১",
-    "title": "নোটিশ",
-    "subtitle": "সর্বশেষ ঘোষণাগুলো এক জায়গায় দেখুন।"
+    "title": "নোটিশ"
   },
   "header": {
-    "unreadCount": "{count}টি অপঠিত",
     "markAllRead": "সব পড়া হয়েছে",
     "markingAllRead": "পড়া হচ্ছে",
-    "language": "ভাষা",
-    "theme": "থিম",
     "switchToDark": "ডার্ক থিমে যান",
     "switchToLight": "লাইট থিমে যান",
     "developerTools": "ডেভেলপার টুলস"
@@ -27,12 +23,8 @@
   },
   "notice": {
     "new": "নতুন",
-    "attachment": "সংযুক্তি",
-    "read": "পড়া হয়েছে",
-    "unread": "অপঠিত",
     "expand": "বিস্তারিত দেখুন",
-    "collapse": "বিস্তারিত লুকান",
-    "openNotice": "নোটিশ খুলুন: {title}"
+    "collapse": "বিস্তারিত লুকান"
   },
   "empty": {
     "all": {
@@ -93,8 +85,6 @@
   "a11y": {
     "languageEnglish": "English",
     "languageBangla": "বাংলা",
-    "unreadNotice": "অপঠিত নোটিশ",
-    "readNotice": "পড়া নোটিশ",
-    "loadingNotices": "নোটিশ লোড হচ্ছে"
+    "unreadNotice": "অপঠিত নোটিশ"
   }
 }

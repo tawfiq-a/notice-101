@@ -85,40 +85,37 @@ class NoticeHeader extends ConsumerWidget {
           const SizedBox(height: AppSpacing.lg),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              const Spacer(),
-              Flexible(
-                flex: 6,
-                child: TextButton.icon(
-                  key: markAllReadKey,
-                  onPressed: count != null && count > 0 && !isMarkingAll
-                      ? onMarkAllRead
-                      : null,
-                  icon: isMarkingAll
-                      ? const AppLoadingIndicator(size: 14, strokeWidth: 2)
-                      : const Icon(Icons.done_all_rounded, size: 17),
-                  label: Text(
-                    context.tr(
-                      isMarkingAll
-                          ? 'header.markingAllRead'
-                          : 'header.markAllRead',
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    softWrap: false,
+              TextButton.icon(
+                key: markAllReadKey,
+                onPressed: count != null && count > 0 && !isMarkingAll
+                    ? onMarkAllRead
+                    : null,
+                icon: isMarkingAll
+                    ? const AppLoadingIndicator(size: 14, strokeWidth: 2)
+                    : const Icon(Icons.done_all_rounded, size: 17),
+                label: Text(
+                  context.tr(
+                    isMarkingAll
+                        ? 'header.markingAllRead'
+                        : 'header.markAllRead',
                   ),
-                  style: TextButton.styleFrom(
-                    foregroundColor: palette.primary,
-                    textStyle: context.textStyles.labelLarge?.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                    ),
-                    minimumSize: const Size(0, 40),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  softWrap: false,
+                ),
+                style: TextButton.styleFrom(
+                  foregroundColor: palette.primary,
+                  textStyle: context.textStyles.labelLarge?.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
                   ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                  ),
+                  minimumSize: const Size(0, 40),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ),
             ],

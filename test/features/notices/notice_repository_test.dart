@@ -209,12 +209,10 @@ void main() {
         'body_bn': 'বিস্তারিত',
         'published_at': '2026-12-08T09:15:00+06:00',
         'is_read': true,
-        'attachment_url': 'https://example.edu/files/notice.pdf',
       });
 
       expect(parsed.toEntity().category, NoticeCategory.general);
       expect(parsed.toEntity().isRead, isTrue);
-      expect(parsed.toEntity().attachmentFileName, 'notice.pdf');
     });
   });
 }

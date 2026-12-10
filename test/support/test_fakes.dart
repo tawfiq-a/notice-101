@@ -10,7 +10,6 @@ Notice buildNotice({
   bool isRead = false,
   NoticeCategory category = NoticeCategory.classes,
   String? titleEn,
-  String? attachmentUrl,
   DateTime? publishedAt,
 }) {
   return Notice(
@@ -22,7 +21,6 @@ Notice buildNotice({
     bodyBn: 'বিস্তারিত $id',
     publishedAt: publishedAt ?? DateTime(2026, 12, 8, 9, 15),
     isRead: isRead,
-    attachmentUrl: attachmentUrl,
   );
 }
 

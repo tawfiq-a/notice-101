@@ -29,7 +29,6 @@ abstract class Notice with _$Notice {
     required String bodyBn,
     required DateTime publishedAt,
     @Default(false) bool isRead,
-    String? attachmentUrl,
   }) = _Notice;
 
   bool get isUnread => !isRead;
@@ -39,13 +38,4 @@ abstract class Notice with _$Notice {
 
   String bodyFor(String languageCode) =>
       languageCode == 'bn' && bodyBn.isNotEmpty ? bodyBn : bodyEn;
-
-  String? get attachmentFileName {
-    final url = attachmentUrl;
-    if (url == null || url.isEmpty) return null;
-
-    final segments = Uri.tryParse(url)?.pathSegments ?? const <String>[];
-    if (segments.isEmpty) return url;
-    return Uri.decodeComponent(segments.last);
-  }
 }

@@ -17,6 +17,4 @@ abstract final class AppConstants {
   static const Duration chipSelectionDuration = Duration(milliseconds: 180);
   static const Duration snackBarDuration = Duration(seconds: 8);
   static const int skeletonPlaceholderCount = 5;
-
-  static const String fallbackLanguageCode = 'en';
 }

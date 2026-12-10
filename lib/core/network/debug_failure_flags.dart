@@ -48,11 +48,4 @@ class DebugFailureFlags extends ChangeNotifier {
     notifyListeners();
     return true;
   }
-
-  void reset() {
-    _failNextGet = false;
-    _failNextSave = false;
-    _returnEmptyNotices = false;
-    notifyListeners();
-  }
 }

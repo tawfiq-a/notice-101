@@ -17,7 +17,6 @@ abstract class NoticeModel with _$NoticeModel {
     @JsonKey(name: 'body_bn') @Default('') String bodyBn,
     @JsonKey(name: 'published_at') required DateTime publishedAt,
     @JsonKey(name: 'is_read') @Default(false) bool isRead,
-    @JsonKey(name: 'attachment_url') String? attachmentUrl,
   }) = _NoticeModel;
 
   factory NoticeModel.fromJson(Map<String, dynamic> json) =>
@@ -32,6 +31,5 @@ abstract class NoticeModel with _$NoticeModel {
     bodyBn: bodyBn,
     publishedAt: publishedAt,
     isRead: isRead,
-    attachmentUrl: attachmentUrl,
   );
 }

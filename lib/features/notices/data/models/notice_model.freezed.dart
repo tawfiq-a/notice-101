@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NoticeModel {
 
- String get id; String get category;@JsonKey(name: 'title_en') String get titleEn;@JsonKey(name: 'title_bn') String get titleBn;@JsonKey(name: 'body_en') String get bodyEn;@JsonKey(name: 'body_bn') String get bodyBn;@JsonKey(name: 'published_at') DateTime get publishedAt;@JsonKey(name: 'is_read') bool get isRead;@JsonKey(name: 'attachment_url') String? get attachmentUrl;
+ String get id; String get category;@JsonKey(name: 'title_en') String get titleEn;@JsonKey(name: 'title_bn') String get titleBn;@JsonKey(name: 'body_en') String get bodyEn;@JsonKey(name: 'body_bn') String get bodyBn;@JsonKey(name: 'published_at') DateTime get publishedAt;@JsonKey(name: 'is_read') bool get isRead;
 /// Create a copy of NoticeModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +29,16 @@ $NoticeModelCopyWith<NoticeModel> get copyWith => _$NoticeModelCopyWithImpl<Noti
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeModel&&(identical(other.id, id) || other.id == id)&&(identical(other.category, category) || other.category == category)&&(identical(other.titleEn, titleEn) || other.titleEn == titleEn)&&(identical(other.titleBn, titleBn) || other.titleBn == titleBn)&&(identical(other.bodyEn, bodyEn) || other.bodyEn == bodyEn)&&(identical(other.bodyBn, bodyBn) || other.bodyBn == bodyBn)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.isRead, isRead) || other.isRead == isRead)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeModel&&(identical(other.id, id) || other.id == id)&&(identical(other.category, category) || other.category == category)&&(identical(other.titleEn, titleEn) || other.titleEn == titleEn)&&(identical(other.titleBn, titleBn) || other.titleBn == titleBn)&&(identical(other.bodyEn, bodyEn) || other.bodyEn == bodyEn)&&(identical(other.bodyBn, bodyBn) || other.bodyBn == bodyBn)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.isRead, isRead) || other.isRead == isRead));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,category,titleEn,titleBn,bodyEn,bodyBn,publishedAt,isRead,attachmentUrl);
+int get hashCode => Object.hash(runtimeType,id,category,titleEn,titleBn,bodyEn,bodyBn,publishedAt,isRead);
 
 @override
 String toString() {
-  return 'NoticeModel(id: $id, category: $category, titleEn: $titleEn, titleBn: $titleBn, bodyEn: $bodyEn, bodyBn: $bodyBn, publishedAt: $publishedAt, isRead: $isRead, attachmentUrl: $attachmentUrl)';
+  return 'NoticeModel(id: $id, category: $category, titleEn: $titleEn, titleBn: $titleBn, bodyEn: $bodyEn, bodyBn: $bodyBn, publishedAt: $publishedAt, isRead: $isRead)';
 }
 
 
@@ -49,7 +49,7 @@ abstract mixin class $NoticeModelCopyWith<$Res>  {
   factory $NoticeModelCopyWith(NoticeModel value, $Res Function(NoticeModel) _then) = _$NoticeModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String category,@JsonKey(name: 'title_en') String titleEn,@JsonKey(name: 'title_bn') String titleBn,@JsonKey(name: 'body_en') String bodyEn,@JsonKey(name: 'body_bn') String bodyBn,@JsonKey(name: 'published_at') DateTime publishedAt,@JsonKey(name: 'is_read') bool isRead,@JsonKey(name: 'attachment_url') String? attachmentUrl
+ String id, String category,@JsonKey(name: 'title_en') String titleEn,@JsonKey(name: 'title_bn') String titleBn,@JsonKey(name: 'body_en') String bodyEn,@JsonKey(name: 'body_bn') String bodyBn,@JsonKey(name: 'published_at') DateTime publishedAt,@JsonKey(name: 'is_read') bool isRead
 });
 
 
@@ -66,7 +66,7 @@ class _$NoticeModelCopyWithImpl<$Res>
 
 /// Create a copy of NoticeModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? category = null,Object? titleEn = null,Object? titleBn = null,Object? bodyEn = null,Object? bodyBn = null,Object? publishedAt = null,Object? isRead = null,Object? attachmentUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? category = null,Object? titleEn = null,Object? titleBn = null,Object? bodyEn = null,Object? bodyBn = null,Object? publishedAt = null,Object? isRead = null,}) {
   return _then(NoticeModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
@@ -76,8 +76,7 @@ as String,bodyEn: null == bodyEn ? _self.bodyEn : bodyEn // ignore: cast_nullabl
 as String,bodyBn: null == bodyBn ? _self.bodyBn : bodyBn // ignore: cast_nullable_to_non_nullable
 as String,publishedAt: null == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,isRead: null == isRead ? _self.isRead : isRead // ignore: cast_nullable_to_non_nullable
-as bool,attachmentUrl: freezed == attachmentUrl ? _self.attachmentUrl : attachmentUrl // ignore: cast_nullable_to_non_nullable
-as String?,
+as bool,
   ));
 }
 
@@ -162,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String category, @JsonKey(name: 'title_en')  String titleEn, @JsonKey(name: 'title_bn')  String titleBn, @JsonKey(name: 'body_en')  String bodyEn, @JsonKey(name: 'body_bn')  String bodyBn, @JsonKey(name: 'published_at')  DateTime publishedAt, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'attachment_url')  String? attachmentUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String category, @JsonKey(name: 'title_en')  String titleEn, @JsonKey(name: 'title_bn')  String titleBn, @JsonKey(name: 'body_en')  String bodyEn, @JsonKey(name: 'body_bn')  String bodyBn, @JsonKey(name: 'published_at')  DateTime publishedAt, @JsonKey(name: 'is_read')  bool isRead)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NoticeModel() when $default != null:
-return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead,_that.attachmentUrl);case _:
+return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead);case _:
   return orElse();
 
 }
@@ -183,10 +182,10 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String category, @JsonKey(name: 'title_en')  String titleEn, @JsonKey(name: 'title_bn')  String titleBn, @JsonKey(name: 'body_en')  String bodyEn, @JsonKey(name: 'body_bn')  String bodyBn, @JsonKey(name: 'published_at')  DateTime publishedAt, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'attachment_url')  String? attachmentUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String category, @JsonKey(name: 'title_en')  String titleEn, @JsonKey(name: 'title_bn')  String titleBn, @JsonKey(name: 'body_en')  String bodyEn, @JsonKey(name: 'body_bn')  String bodyBn, @JsonKey(name: 'published_at')  DateTime publishedAt, @JsonKey(name: 'is_read')  bool isRead)  $default,) {final _that = this;
 switch (_that) {
 case _NoticeModel():
-return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead,_that.attachmentUrl);case _:
+return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +202,10 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String category, @JsonKey(name: 'title_en')  String titleEn, @JsonKey(name: 'title_bn')  String titleBn, @JsonKey(name: 'body_en')  String bodyEn, @JsonKey(name: 'body_bn')  String bodyBn, @JsonKey(name: 'published_at')  DateTime publishedAt, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'attachment_url')  String? attachmentUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String category, @JsonKey(name: 'title_en')  String titleEn, @JsonKey(name: 'title_bn')  String titleBn, @JsonKey(name: 'body_en')  String bodyEn, @JsonKey(name: 'body_bn')  String bodyBn, @JsonKey(name: 'published_at')  DateTime publishedAt, @JsonKey(name: 'is_read')  bool isRead)?  $default,) {final _that = this;
 switch (_that) {
 case _NoticeModel() when $default != null:
-return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead,_that.attachmentUrl);case _:
+return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn,_that.bodyBn,_that.publishedAt,_that.isRead);case _:
   return null;
 
 }
@@ -218,7 +217,7 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 @JsonSerializable()
 
 class _NoticeModel extends NoticeModel {
-  const _NoticeModel({required this.id, required this.category, @JsonKey(name: 'title_en') required this.titleEn, @JsonKey(name: 'title_bn') this.titleBn = '', @JsonKey(name: 'body_en') required this.bodyEn, @JsonKey(name: 'body_bn') this.bodyBn = '', @JsonKey(name: 'published_at') required this.publishedAt, @JsonKey(name: 'is_read') this.isRead = false, @JsonKey(name: 'attachment_url') this.attachmentUrl}): super._();
+  const _NoticeModel({required this.id, required this.category, @JsonKey(name: 'title_en') required this.titleEn, @JsonKey(name: 'title_bn') this.titleBn = '', @JsonKey(name: 'body_en') required this.bodyEn, @JsonKey(name: 'body_bn') this.bodyBn = '', @JsonKey(name: 'published_at') required this.publishedAt, @JsonKey(name: 'is_read') this.isRead = false}): super._();
   factory _NoticeModel.fromJson(Map<String, dynamic> json) => _$NoticeModelFromJson(json);
 
 @override final  String id;
@@ -229,7 +228,6 @@ class _NoticeModel extends NoticeModel {
 @override@JsonKey(name: 'body_bn') final  String bodyBn;
 @override@JsonKey(name: 'published_at') final  DateTime publishedAt;
 @override@JsonKey(name: 'is_read') final  bool isRead;
-@override@JsonKey(name: 'attachment_url') final  String? attachmentUrl;
 
 /// Create a copy of NoticeModel
 /// with the given fields replaced by the non-null parameter values.
@@ -244,16 +242,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeModel&&(identical(other.id, id) || other.id == id)&&(identical(other.category, category) || other.category == category)&&(identical(other.titleEn, titleEn) || other.titleEn == titleEn)&&(identical(other.titleBn, titleBn) || other.titleBn == titleBn)&&(identical(other.bodyEn, bodyEn) || other.bodyEn == bodyEn)&&(identical(other.bodyBn, bodyBn) || other.bodyBn == bodyBn)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.isRead, isRead) || other.isRead == isRead)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeModel&&(identical(other.id, id) || other.id == id)&&(identical(other.category, category) || other.category == category)&&(identical(other.titleEn, titleEn) || other.titleEn == titleEn)&&(identical(other.titleBn, titleBn) || other.titleBn == titleBn)&&(identical(other.bodyEn, bodyEn) || other.bodyEn == bodyEn)&&(identical(other.bodyBn, bodyBn) || other.bodyBn == bodyBn)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.isRead, isRead) || other.isRead == isRead));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,category,titleEn,titleBn,bodyEn,bodyBn,publishedAt,isRead,attachmentUrl);
+int get hashCode => Object.hash(runtimeType,id,category,titleEn,titleBn,bodyEn,bodyBn,publishedAt,isRead);
 
 @override
 String toString() {
-  return 'NoticeModel(id: $id, category: $category, titleEn: $titleEn, titleBn: $titleBn, bodyEn: $bodyEn, bodyBn: $bodyBn, publishedAt: $publishedAt, isRead: $isRead, attachmentUrl: $attachmentUrl)';
+  return 'NoticeModel(id: $id, category: $category, titleEn: $titleEn, titleBn: $titleBn, bodyEn: $bodyEn, bodyBn: $bodyBn, publishedAt: $publishedAt, isRead: $isRead)';
 }
 
 
@@ -264,7 +262,7 @@ abstract mixin class _$NoticeModelCopyWith<$Res> implements $NoticeModelCopyWith
   factory _$NoticeModelCopyWith(_NoticeModel value, $Res Function(_NoticeModel) _then) = __$NoticeModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String category,@JsonKey(name: 'title_en') String titleEn,@JsonKey(name: 'title_bn') String titleBn,@JsonKey(name: 'body_en') String bodyEn,@JsonKey(name: 'body_bn') String bodyBn,@JsonKey(name: 'published_at') DateTime publishedAt,@JsonKey(name: 'is_read') bool isRead,@JsonKey(name: 'attachment_url') String? attachmentUrl
+ String id, String category,@JsonKey(name: 'title_en') String titleEn,@JsonKey(name: 'title_bn') String titleBn,@JsonKey(name: 'body_en') String bodyEn,@JsonKey(name: 'body_bn') String bodyBn,@JsonKey(name: 'published_at') DateTime publishedAt,@JsonKey(name: 'is_read') bool isRead
 });
 
 
@@ -281,7 +279,7 @@ class __$NoticeModelCopyWithImpl<$Res>
 
 /// Create a copy of NoticeModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? category = null,Object? titleEn = null,Object? titleBn = null,Object? bodyEn = null,Object? bodyBn = null,Object? publishedAt = null,Object? isRead = null,Object? attachmentUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? category = null,Object? titleEn = null,Object? titleBn = null,Object? bodyEn = null,Object? bodyBn = null,Object? publishedAt = null,Object? isRead = null,}) {
   return _then(_NoticeModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
@@ -291,8 +289,7 @@ as String,bodyEn: null == bodyEn ? _self.bodyEn : bodyEn // ignore: cast_nullabl
 as String,bodyBn: null == bodyBn ? _self.bodyBn : bodyBn // ignore: cast_nullable_to_non_nullable
 as String,publishedAt: null == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,isRead: null == isRead ? _self.isRead : isRead // ignore: cast_nullable_to_non_nullable
-as bool,attachmentUrl: freezed == attachmentUrl ? _self.attachmentUrl : attachmentUrl // ignore: cast_nullable_to_non_nullable
-as String?,
+as bool,
   ));
 }
 
