@@ -10,8 +10,8 @@ debug builds only) instead of toggling the device network.
 | File | How it was triggered |
 | --- | --- |
 | `01-loading.png` | Fresh launch; captured within the default 5-second GET delay. Skeleton cards are visible. |
-| `02-list-all.png` | Waited for the load. All filter shows 8 notices, 4 unread (dot, NEW badge, bold title, tinted surface, left accent). |
-| `03-expanded.png` | Tapped a notice in Bangla: it expanded in place, marked read instantly, unread count dropped. Attachment chip visible in the body. |
+| `02-list-all.png` | Waited for the load. All filter shows 5 notices, 2 unread (dot, NEW badge, bold title, tinted surface, left accent). |
+| `03-expanded.png` | Tapped a notice in Bangla: it expanded in place, marked read instantly, unread count dropped. |
 | `04-dark.png` | Header theme toggle. |
 | `05-bangla.png` | Header language switcher set to বাংলা. |
 | `06-rollback-snackbar.png` | Developer tools → "Fail next SAVE once" on, closed the sheet, tapped an unread card. The save failed, the card rolled back to unread, and the snackbar offered Retry. |
