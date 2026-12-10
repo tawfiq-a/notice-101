@@ -8,7 +8,7 @@ import 'package:notice101/features/notices/domain/usecases/mark_notice_as_read.d
 Notice buildNotice({
   required String id,
   bool isRead = false,
-  NoticeCategory category = NoticeCategory.academic,
+  NoticeCategory category = NoticeCategory.classes,
   String? titleEn,
   String? attachmentUrl,
   DateTime? publishedAt,

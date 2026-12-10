@@ -8,16 +8,12 @@ part of 'notice_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Unread count derived from the controller's single source of truth.
 
 @ProviderFor(unreadNoticeCount)
 final unreadNoticeCountProvider = UnreadNoticeCountProvider._();
 
-/// Unread count derived from the controller's single source of truth.
-
 final class UnreadNoticeCountProvider extends $FunctionalProvider<int, int, int>
     with $Provider<int> {
-  /// Unread count derived from the controller's single source of truth.
   UnreadNoticeCountProvider._()
     : super(
         from: null,
@@ -53,16 +49,11 @@ final class UnreadNoticeCountProvider extends $FunctionalProvider<int, int, int>
 
 String _$unreadNoticeCountHash() => r'50b231f045048946cb7c819df79efb5b23d31ce0';
 
-/// Total number of notices currently loaded.
-
 @ProviderFor(totalNoticeCount)
 final totalNoticeCountProvider = TotalNoticeCountProvider._();
 
-/// Total number of notices currently loaded.
-
 final class TotalNoticeCountProvider extends $FunctionalProvider<int, int, int>
     with $Provider<int> {
-  /// Total number of notices currently loaded.
   TotalNoticeCountProvider._()
     : super(
         from: null,
@@ -98,17 +89,60 @@ final class TotalNoticeCountProvider extends $FunctionalProvider<int, int, int>
 
 String _$totalNoticeCountHash() => r'c8173b1adf2b9ce8e3be4e98c6f3a3c5e488b68b';
 
-/// The notices visible for the selected filter.
+@ProviderFor(categoryNoticeCounts)
+final categoryNoticeCountsProvider = CategoryNoticeCountsProvider._();
+
+final class CategoryNoticeCountsProvider
+    extends
+        $FunctionalProvider<
+          Map<NoticeCategory, int>,
+          Map<NoticeCategory, int>,
+          Map<NoticeCategory, int>
+        >
+    with $Provider<Map<NoticeCategory, int>> {
+  CategoryNoticeCountsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'categoryNoticeCountsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$categoryNoticeCountsHash();
+
+  @$internal
+  @override
+  $ProviderElement<Map<NoticeCategory, int>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  Map<NoticeCategory, int> create(Ref ref) {
+    return categoryNoticeCounts(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Map<NoticeCategory, int> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Map<NoticeCategory, int>>(value),
+    );
+  }
+}
+
+String _$categoryNoticeCountsHash() =>
+    r'0fc75ca7a2f22b6cb920aa57eae56934aef3b669';
 
 @ProviderFor(visibleNotices)
 final visibleNoticesProvider = VisibleNoticesProvider._();
 
-/// The notices visible for the selected filter.
-
 final class VisibleNoticesProvider
     extends $FunctionalProvider<List<Notice>, List<Notice>, List<Notice>>
     with $Provider<List<Notice>> {
-  /// The notices visible for the selected filter.
   VisibleNoticesProvider._()
     : super(
         from: null,
@@ -142,17 +176,13 @@ final class VisibleNoticesProvider
   }
 }
 
-String _$visibleNoticesHash() => r'8763cb65328960d2a92b0404e0e5f651aef0cdb6';
-
-/// At most one notice is expanded at a time; tapping the same card collapses it.
+String _$visibleNoticesHash() => r'c74f400f5161b1098f2b2200194c1632c43b44ab';
 
 @ProviderFor(ExpandedNoticeController)
 final expandedNoticeControllerProvider = ExpandedNoticeControllerProvider._();
 
-/// At most one notice is expanded at a time; tapping the same card collapses it.
 final class ExpandedNoticeControllerProvider
     extends $NotifierProvider<ExpandedNoticeController, String?> {
-  /// At most one notice is expanded at a time; tapping the same card collapses it.
   ExpandedNoticeControllerProvider._()
     : super(
         from: null,
@@ -182,8 +212,6 @@ final class ExpandedNoticeControllerProvider
 
 String _$expandedNoticeControllerHash() =>
     r'49cee192b280db5ff8cc48d702786e07ca4115ad';
-
-/// At most one notice is expanded at a time; tapping the same card collapses it.
 
 abstract class _$ExpandedNoticeController extends $Notifier<String?> {
   String? build();

@@ -37,10 +37,8 @@ class NoticeCategoryBadge extends StatelessWidget {
 
 extension NoticeCategoryToneX on NoticeCategory {
   AppCategoryTone get tone => switch (this) {
-    NoticeCategory.academic => AppCategoryTone.academic,
-    NoticeCategory.exam => AppCategoryTone.exam,
-    NoticeCategory.event => AppCategoryTone.event,
+    NoticeCategory.classes => AppCategoryTone.academic,
+    NoticeCategory.exams => AppCategoryTone.exam,
     NoticeCategory.general => AppCategoryTone.general,
-    NoticeCategory.urgent => AppCategoryTone.urgent,
   };
 }

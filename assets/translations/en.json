@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Notice 101",
-    "title": "Notice Board",
+    "title": "Notices",
     "subtitle": "Stay updated with your latest announcements."
   },
   "header": {
@@ -21,11 +21,9 @@
     "showUnread": "Show unread notices only"
   },
   "categories": {
-    "academic": "Academic",
-    "exam": "Exam",
-    "event": "Event",
-    "general": "General",
-    "urgent": "Urgent"
+    "classes": "Classes",
+    "exams": "Exams",
+    "general": "General"
   },
   "notice": {
     "new": "NEW",

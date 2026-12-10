@@ -5,6 +5,7 @@ import 'package:notice101/core/constants/app_constants.dart';
 import 'package:notice101/core/extensions/context_extensions.dart';
 import 'package:notice101/core/theme/app_radius.dart';
 import 'package:notice101/core/theme/app_spacing.dart';
+import 'package:notice101/features/notices/domain/entities/notice.dart';
 import 'package:notice101/features/notices/presentation/providers/notice_filter_provider.dart';
 import 'package:notice101/features/notices/presentation/widgets/unread_badge.dart';
 
@@ -13,13 +14,25 @@ class NoticeFilterChips extends ConsumerWidget {
     super.key,
     required this.totalCount,
     required this.unreadCount,
+    required this.categoryCounts,
   });
 
   static const Key allKey = ValueKey('filter-all');
   static const Key unreadKey = ValueKey('filter-unread');
 
+  static Key keyFor(NoticeFilter filter) => ValueKey('filter-${filter.name}');
+
   final int totalCount;
   final int unreadCount;
+  final Map<NoticeCategory, int> categoryCounts;
+
+  int _countFor(NoticeFilter filter) => switch (filter) {
+    NoticeFilter.all => totalCount,
+    NoticeFilter.unread => unreadCount,
+    NoticeFilter.exams => categoryCounts[NoticeCategory.exams] ?? 0,
+    NoticeFilter.classes => categoryCounts[NoticeCategory.classes] ?? 0,
+    NoticeFilter.general => categoryCounts[NoticeCategory.general] ?? 0,
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,26 +42,17 @@ class NoticeFilterChips extends ConsumerWidget {
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,
       children: [
-        _FilterChip(
-          key: allKey,
-          label: context.tr(NoticeFilter.all.labelKey),
-          semanticsHint: context.tr(NoticeFilter.all.semanticsHintKey),
-          count: totalCount,
-          selected: selected == NoticeFilter.all,
-          onTap: () => ref
-              .read(noticeFilterControllerProvider.notifier)
-              .select(NoticeFilter.all),
-        ),
-        _FilterChip(
-          key: unreadKey,
-          label: context.tr(NoticeFilter.unread.labelKey),
-          semanticsHint: context.tr(NoticeFilter.unread.semanticsHintKey),
-          count: unreadCount,
-          selected: selected == NoticeFilter.unread,
-          onTap: () => ref
-              .read(noticeFilterControllerProvider.notifier)
-              .select(NoticeFilter.unread),
-        ),
+        for (final filter in NoticeFilter.values)
+          _FilterChip(
+            key: keyFor(filter),
+            label: context.tr(filter.labelKey),
+            semanticsHint: context.tr(filter.semanticsHintKey),
+            count: _countFor(filter),
+            selected: selected == filter,
+            onTap: () => ref
+                .read(noticeFilterControllerProvider.notifier)
+                .select(filter),
+          ),
       ],
     );
   }

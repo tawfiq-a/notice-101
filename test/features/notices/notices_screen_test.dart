@@ -144,7 +144,13 @@ void main() {
     );
 
     expect(find.byType(NoticeCard), findsNWidgets(3));
-    expect(find.text('2 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('2'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('does not overflow the header on a narrow screen', (
@@ -168,7 +174,13 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
-    expect(find.text('4 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('4'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('developer tools switches toggle mock flags at 360px', (
@@ -245,8 +257,20 @@ void main() {
       getNotices: FakeGetNotices(() async => Success([notice])),
     );
 
-    expect(find.text('2 unread'), findsNothing);
-    expect(find.text('1 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('2'),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('1'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(NoticeCard.keyFor('1')));
     await tester.pumpAndSettle();
@@ -257,7 +281,13 @@ void main() {
       isEmpty,
       reason: 'The fake use case does not persist locally',
     );
-    expect(find.text('0 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('0'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('switching to Unread filters the list', (tester) async {
@@ -275,6 +305,35 @@ void main() {
     expect(find.byType(NoticeCard), findsOneWidget);
     expect(find.byKey(NoticeCard.keyFor('1')), findsOneWidget);
     expect(find.byKey(NoticeCard.keyFor('2')), findsNothing);
+  });
+
+  testWidgets('switching to a category chip filters by category', (
+    tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      getNotices: FakeGetNotices(
+        () async => Success([
+          buildNotice(id: '1', category: NoticeCategory.exams),
+          buildNotice(id: '2', category: NoticeCategory.classes),
+          buildNotice(id: '3', category: NoticeCategory.general),
+        ]),
+      ),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('filter-exams')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(NoticeCard.keyFor('1')), findsOneWidget);
+    expect(find.byKey(NoticeCard.keyFor('2')), findsNothing);
+    expect(find.byKey(NoticeCard.keyFor('3')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('filter-classes')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(NoticeCard.keyFor('1')), findsNothing);
+    expect(find.byKey(NoticeCard.keyFor('2')), findsOneWidget);
+    expect(find.byKey(NoticeCard.keyFor('3')), findsNothing);
   });
 
   testWidgets('shows the unread empty state when there is nothing unread', (
@@ -320,7 +379,13 @@ void main() {
     await tester.tap(find.byKey(NoticeHeader.markAllReadKey));
     await tester.pumpAndSettle();
 
-    expect(find.text('0 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('0'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('All notices marked as read.'), findsOneWidget);
 
     await tester.tap(find.byKey(NoticeFilterChips.unreadKey));
@@ -367,13 +432,25 @@ void main() {
     await tester.tap(find.byKey(NoticeCard.keyFor('1')));
     await tester.pumpAndSettle();
 
-    expect(find.text('1 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('1'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text("Couldn't save. Try again."), findsOneWidget);
 
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
 
-    expect(find.text('0 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('0'),
+      ),
+      findsOneWidget,
+    );
     expect(saves, 2);
   });
 
@@ -397,13 +474,25 @@ void main() {
     await tester.tap(find.byKey(NoticeHeader.markAllReadKey));
     await tester.pumpAndSettle();
 
-    expect(find.text('2 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('2'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text("Couldn't save. Try again."), findsOneWidget);
 
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
 
-    expect(find.text('0 unread'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(NoticeFilterChips.unreadKey),
+        matching: find.text('0'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('All notices marked as read.'), findsOneWidget);
     expect(attempts, 2);
   });

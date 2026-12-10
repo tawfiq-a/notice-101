@@ -8,24 +8,12 @@ part of 'notice_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Presentation controller for the notice board.
-///
-/// It is the only place that coordinates optimistic updates and rollback. The
-/// UI simply calls these methods and renders [NoticesState].
 
 @ProviderFor(NoticesController)
 final noticesControllerProvider = NoticesControllerProvider._();
 
-/// Presentation controller for the notice board.
-///
-/// It is the only place that coordinates optimistic updates and rollback. The
-/// UI simply calls these methods and renders [NoticesState].
 final class NoticesControllerProvider
     extends $AsyncNotifierProvider<NoticesController, NoticesState> {
-  /// Presentation controller for the notice board.
-  ///
-  /// It is the only place that coordinates optimistic updates and rollback. The
-  /// UI simply calls these methods and renders [NoticesState].
   NoticesControllerProvider._()
     : super(
         from: null,
@@ -46,11 +34,6 @@ final class NoticesControllerProvider
 }
 
 String _$noticesControllerHash() => r'746ded534704856ea1e25cec4ec0b58063d99ad5';
-
-/// Presentation controller for the notice board.
-///
-/// It is the only place that coordinates optimistic updates and rollback. The
-/// UI simply calls these methods and renders [NoticesState].
 
 abstract class _$NoticesController extends $AsyncNotifier<NoticesState> {
   FutureOr<NoticesState> build();

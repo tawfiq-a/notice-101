@@ -27,7 +27,6 @@ class NoticeCard extends StatelessWidget {
     final palette = context.palette;
     final isUnread = notice.isUnread;
     final languageCode = Localizations.localeOf(context).languageCode;
-    final attachmentFileName = notice.attachmentFileName;
 
     return Semantics(
       container: true,
@@ -118,15 +117,6 @@ class NoticeCard extends StatelessWidget {
                                               height: 1.68,
                                             ),
                                       ),
-                                      if (attachmentFileName != null)
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: AppSpacing.md,
-                                          ),
-                                          child: _AttachmentIndicator(
-                                            fileName: attachmentFileName,
-                                          ),
-                                        ),
                                     ],
                                   ),
                                 )
@@ -228,45 +218,6 @@ class _NewBadge extends StatelessWidget {
           fontWeight: FontWeight.w700,
           letterSpacing: 0.5,
         ),
-      ),
-    );
-  }
-}
-
-class _AttachmentIndicator extends StatelessWidget {
-  const _AttachmentIndicator({required this.fileName});
-
-  final String fileName;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm + 2,
-        vertical: AppSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: palette.surfaceMuted,
-        borderRadius: AppRadius.allSm,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.attach_file_rounded, size: 14, color: palette.primary),
-          const SizedBox(width: AppSpacing.xs + 2),
-          Flexible(
-            child: Text(
-              '${context.tr('notice.attachment')} · $fileName',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: context.textStyles.labelMedium?.copyWith(
-                color: palette.textSecondary,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

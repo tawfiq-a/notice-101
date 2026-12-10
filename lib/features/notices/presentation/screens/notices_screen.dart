@@ -19,6 +19,7 @@ class NoticesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final noticesAsync = ref.watch(noticesControllerProvider);
     final unreadCount = ref.watch(unreadNoticeCountProvider);
+    final categoryCounts = ref.watch(categoryNoticeCountsProvider);
     final totalCount = ref.watch(totalNoticeCountProvider);
     final filter = ref.watch(noticeFilterControllerProvider);
     final visible = ref.watch(visibleNoticesProvider);
@@ -45,6 +46,7 @@ class NoticesScreen extends ConsumerWidget {
             child: NoticeFilterChips(
               totalCount: totalCount,
               unreadCount: unreadCount,
+              categoryCounts: categoryCounts,
             ),
           ),
           const SizedBox(height: AppSpacing.sm),

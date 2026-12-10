@@ -4,11 +4,21 @@ part 'notice_filter_provider.g.dart';
 
 enum NoticeFilter {
   all,
-  unread;
+  unread,
+  exams,
+  classes,
+  general;
 
-  String get labelKey => 'filters.$name';
-  String get semanticsHintKey =>
-      this == NoticeFilter.all ? 'filters.showAll' : 'filters.showUnread';
+  String get labelKey => switch (this) {
+    NoticeFilter.all || NoticeFilter.unread => 'filters.$name',
+    _ => 'categories.$name',
+  };
+
+  String get semanticsHintKey => switch (this) {
+    NoticeFilter.all => 'filters.showAll',
+    NoticeFilter.unread => 'filters.showUnread',
+    _ => labelKey,
+  };
 }
 
 @Riverpod(keepAlive: true)

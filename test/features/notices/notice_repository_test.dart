@@ -21,7 +21,7 @@ void main() {
 
   NoticeModel model(String id, {bool isRead = false}) => NoticeModel(
     id: id,
-    category: 'academic',
+    category: 'classes',
     titleEn: 'Title $id',
     titleBn: 'শিরোনাম $id',
     bodyEn: 'Body $id',

@@ -8,24 +8,12 @@ part of 'locale_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The app locale is owned by Riverpod and persisted locally.
-///
-/// `MaterialApp` listens to this provider (via the `EasyLocalization` bridge)
-/// so both the translation delegate and the chosen language stay in sync.
 
 @ProviderFor(LocaleController)
 final localeControllerProvider = LocaleControllerProvider._();
 
-/// The app locale is owned by Riverpod and persisted locally.
-///
-/// `MaterialApp` listens to this provider (via the `EasyLocalization` bridge)
-/// so both the translation delegate and the chosen language stay in sync.
 final class LocaleControllerProvider
     extends $NotifierProvider<LocaleController, Locale> {
-  /// The app locale is owned by Riverpod and persisted locally.
-  ///
-  /// `MaterialApp` listens to this provider (via the `EasyLocalization` bridge)
-  /// so both the translation delegate and the chosen language stay in sync.
   LocaleControllerProvider._()
     : super(
         from: null,
@@ -55,11 +43,6 @@ final class LocaleControllerProvider
 
 String _$localeControllerHash() => r'45754fd20bd6975060fcb1b986b7f235226dd2b4';
 
-/// The app locale is owned by Riverpod and persisted locally.
-///
-/// `MaterialApp` listens to this provider (via the `EasyLocalization` bridge)
-/// so both the translation delegate and the chosen language stay in sync.
-
 abstract class _$LocaleController extends $Notifier<Locale> {
   Locale build();
   @$mustCallSuper
@@ -78,17 +61,12 @@ abstract class _$LocaleController extends $Notifier<Locale> {
   }
 }
 
-/// Convenience view of the current locale as a typed [AppLocale].
-
 @ProviderFor(appLocale)
 final appLocaleProvider = AppLocaleProvider._();
-
-/// Convenience view of the current locale as a typed [AppLocale].
 
 final class AppLocaleProvider
     extends $FunctionalProvider<AppLocale, AppLocale, AppLocale>
     with $Provider<AppLocale> {
-  /// Convenience view of the current locale as a typed [AppLocale].
   AppLocaleProvider._()
     : super(
         from: null,

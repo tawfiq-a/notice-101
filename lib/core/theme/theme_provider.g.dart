@@ -8,27 +8,12 @@ part of 'theme_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Owns the app's [ThemeMode] and persists the user's choice.
-///
-/// The default is [ThemeMode.system]; the header toggle switches between
-/// explicit light and dark so the result is always visible on the assessment
-/// device.
 
 @ProviderFor(ThemeModeController)
 final themeModeControllerProvider = ThemeModeControllerProvider._();
 
-/// Owns the app's [ThemeMode] and persists the user's choice.
-///
-/// The default is [ThemeMode.system]; the header toggle switches between
-/// explicit light and dark so the result is always visible on the assessment
-/// device.
 final class ThemeModeControllerProvider
     extends $NotifierProvider<ThemeModeController, ThemeMode> {
-  /// Owns the app's [ThemeMode] and persists the user's choice.
-  ///
-  /// The default is [ThemeMode.system]; the header toggle switches between
-  /// explicit light and dark so the result is always visible on the assessment
-  /// device.
   ThemeModeControllerProvider._()
     : super(
         from: null,
@@ -58,12 +43,6 @@ final class ThemeModeControllerProvider
 
 String _$themeModeControllerHash() =>
     r'b707c101e6fcb3e062265744203d881a543af61b';
-
-/// Owns the app's [ThemeMode] and persists the user's choice.
-///
-/// The default is [ThemeMode.system]; the header toggle switches between
-/// explicit light and dark so the result is always visible on the assessment
-/// device.
 
 abstract class _$ThemeModeController extends $Notifier<ThemeMode> {
   ThemeMode build();

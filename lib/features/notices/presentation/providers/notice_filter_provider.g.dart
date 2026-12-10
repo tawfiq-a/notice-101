@@ -8,18 +8,12 @@ part of 'notice_filter_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Selected filter. Kept separate from the notice data so switching filters
-/// never re-fetches or mutates the source list.
 
 @ProviderFor(NoticeFilterController)
 final noticeFilterControllerProvider = NoticeFilterControllerProvider._();
 
-/// Selected filter. Kept separate from the notice data so switching filters
-/// never re-fetches or mutates the source list.
 final class NoticeFilterControllerProvider
     extends $NotifierProvider<NoticeFilterController, NoticeFilter> {
-  /// Selected filter. Kept separate from the notice data so switching filters
-  /// never re-fetches or mutates the source list.
   NoticeFilterControllerProvider._()
     : super(
         from: null,
@@ -49,9 +43,6 @@ final class NoticeFilterControllerProvider
 
 String _$noticeFilterControllerHash() =>
     r'a962a9c4c3ec46a74ea00cbcd6a5f775b632fbbc';
-
-/// Selected filter. Kept separate from the notice data so switching filters
-/// never re-fetches or mutates the source list.
 
 abstract class _$NoticeFilterController extends $Notifier<NoticeFilter> {
   NoticeFilter build();

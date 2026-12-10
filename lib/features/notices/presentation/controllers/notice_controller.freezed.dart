@@ -15,9 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NoticesState {
 
- List<Notice> get notices;/// Notices whose read state is being saved. Used for double-tap protection
-/// and to keep the UI honest while a request is in flight.
- Set<String> get pendingNoticeIds; bool get isMarkingAll;
+ List<Notice> get notices; Set<String> get pendingNoticeIds; bool get isMarkingAll;
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -221,11 +219,7 @@ class _NoticesState extends NoticesState {
   return EqualUnmodifiableListView(_notices);
 }
 
-/// Notices whose read state is being saved. Used for double-tap protection
-/// and to keep the UI honest while a request is in flight.
  final  Set<String> _pendingNoticeIds;
-/// Notices whose read state is being saved. Used for double-tap protection
-/// and to keep the UI honest while a request is in flight.
 @override@JsonKey() Set<String> get pendingNoticeIds {
   if (_pendingNoticeIds is EqualUnmodifiableSetView) return _pendingNoticeIds;
   // ignore: implicit_dynamic_type

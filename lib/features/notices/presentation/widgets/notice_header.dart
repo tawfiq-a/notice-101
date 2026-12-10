@@ -7,7 +7,6 @@ import 'package:notice101/core/theme/app_radius.dart';
 import 'package:notice101/core/theme/app_spacing.dart';
 import 'package:notice101/core/theme/theme_provider.dart';
 import 'package:notice101/core/widgets/app_loading_indicator.dart';
-import 'package:notice101/features/notices/presentation/widgets/unread_badge.dart';
 import 'package:notice101/shared/widgets/debug_tools_sheet.dart';
 import 'package:notice101/shared/widgets/language_switcher.dart';
 
@@ -43,31 +42,6 @@ class NoticeHeader extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: palette.primary,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm - 2),
-              Flexible(
-                child: Text(
-                  context.tr('app.name').toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textStyles.labelSmall?.copyWith(
-                    color: palette.textTertiary,
-                    letterSpacing: 1.4,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm - 2),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -108,41 +82,10 @@ class NoticeHeader extends ConsumerWidget {
               ],
             ],
           ),
-          const SizedBox(height: AppSpacing.xs + 2),
-          Text(
-            context.tr('app.subtitle'),
-            style: context.textStyles.bodyMedium?.copyWith(
-              color: palette.textSecondary,
-              height: 1.45,
-            ),
-          ),
           const SizedBox(height: AppSpacing.lg),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              count == null
-                  ? Container(
-                      width: 88,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: palette.surfaceMuted,
-                        borderRadius: AppRadius.allPill,
-                      ),
-                    )
-                  : UnreadBadge(
-                      label: context.tr(
-                        'header.unreadCount',
-                        namedArgs: {'count': '$count'},
-                      ),
-                      showDot: count > 0,
-                      backgroundColor: count > 0
-                          ? palette.primarySoft
-                          : palette.successSoft,
-                      foregroundColor: count > 0
-                          ? palette.primary
-                          : palette.success,
-                      dotColor: palette.success,
-                    ),
               const Spacer(),
               Flexible(
                 flex: 6,

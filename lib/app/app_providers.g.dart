@@ -8,21 +8,14 @@ part of 'app_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Composition root. Overridden in `bootstrap.dart` with initialized
-/// dependencies; never constructed by the widget tree.
 
 @ProviderFor(appDependencies)
 final appDependenciesProvider = AppDependenciesProvider._();
-
-/// Composition root. Overridden in `bootstrap.dart` with initialized
-/// dependencies; never constructed by the widget tree.
 
 final class AppDependenciesProvider
     extends
         $FunctionalProvider<AppDependencies, AppDependencies, AppDependencies>
     with $Provider<AppDependencies> {
-  /// Composition root. Overridden in `bootstrap.dart` with initialized
-  /// dependencies; never constructed by the widget tree.
   AppDependenciesProvider._()
     : super(
         from: null,
@@ -58,17 +51,12 @@ final class AppDependenciesProvider
 
 String _$appDependenciesHash() => r'7800ad0285d63aba9c909046bb2a411f9c726279';
 
-/// Domain use cases exposed to presentation code.
-
 @ProviderFor(getNotices)
 final getNoticesProvider = GetNoticesProvider._();
-
-/// Domain use cases exposed to presentation code.
 
 final class GetNoticesProvider
     extends $FunctionalProvider<GetNotices, GetNotices, GetNotices>
     with $Provider<GetNotices> {
-  /// Domain use cases exposed to presentation code.
   GetNoticesProvider._()
     : super(
         from: null,

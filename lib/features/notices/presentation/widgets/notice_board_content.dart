@@ -57,7 +57,7 @@ class NoticeBoardContent extends StatelessWidget {
         if (visibleNotices.isEmpty) {
           return RefreshableContent(
             onRefresh: onRefresh,
-            child: const NoticeEmptyState(filter: NoticeFilter.unread),
+            child: NoticeEmptyState(filter: filter),
           );
         }
 

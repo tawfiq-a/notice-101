@@ -14,6 +14,17 @@ int totalNoticeCount(Ref ref) =>
     ref.watch(noticesControllerProvider).value?.notices.length ?? 0;
 
 @Riverpod(keepAlive: true)
+Map<NoticeCategory, int> categoryNoticeCounts(Ref ref) {
+  final notices =
+      ref.watch(noticesControllerProvider).value?.notices ?? const <Notice>[];
+
+  return {
+    for (final category in NoticeCategory.values)
+      category: notices.where((notice) => notice.category == category).length,
+  };
+}
+
+@Riverpod(keepAlive: true)
 List<Notice> visibleNotices(Ref ref) {
   final state = ref.watch(noticesControllerProvider).value;
   if (state == null) return const <Notice>[];
@@ -26,6 +37,18 @@ List<Notice> visibleNotices(Ref ref) {
     NoticeFilter.unread =>
       state.notices
           .where((notice) => notice.isUnread || notice.id == expandedId)
+          .toList(growable: false),
+    NoticeFilter.exams =>
+      state.notices
+          .where((notice) => notice.category == NoticeCategory.exams)
+          .toList(growable: false),
+    NoticeFilter.classes =>
+      state.notices
+          .where((notice) => notice.category == NoticeCategory.classes)
+          .toList(growable: false),
+    NoticeFilter.general =>
+      state.notices
+          .where((notice) => notice.category == NoticeCategory.general)
           .toList(growable: false),
   };
 }

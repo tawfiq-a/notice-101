@@ -3,17 +3,13 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'notice.freezed.dart';
 
 enum NoticeCategory {
-  academic,
-  exam,
-  event,
-  general,
-  urgent;
+  classes,
+  exams,
+  general;
 
   static NoticeCategory fromValue(String? value) => switch (value) {
-    'academic' => NoticeCategory.academic,
-    'exam' => NoticeCategory.exam,
-    'event' => NoticeCategory.event,
-    'urgent' => NoticeCategory.urgent,
+    'classes' || 'class' => NoticeCategory.classes,
+    'exams' || 'exam' => NoticeCategory.exams,
     _ => NoticeCategory.general,
   };
 
