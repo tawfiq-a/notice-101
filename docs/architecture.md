@@ -7,8 +7,6 @@ and where I deliberately stopped. If you fork this and replace one class in
 `lib/app/app_initializer.dart`, the app talks to a real server and everything
 above the data layer keeps working.
 
-Development process, including where I used AI assistance, is recorded in
-[`../prompts/ai_usage_log.md`](../prompts/ai_usage_log.md).
 
 ## The goal I set myself
 
@@ -203,8 +201,6 @@ text styles are smaller, faster, and Bangla renders with the platform font.
    rollback machinery.
 4. Golden tests for the card and sheet in both themes and locales.
 
-The honest development log — including the AI assistance I used and the
-corrections made along the way — is in
-[`../prompts/ai_usage_log.md`](../prompts/ai_usage_log.md). Everything claimed
-above is verifiable in this repository: run `flutter analyze` and
-`flutter test`, or open the app and trigger each state from the bug icon.
+Everything claimed above is verifiable in this repository: run
+`flutter analyze` and `flutter test`, or open the app and trigger each state
+from the bug icon.
